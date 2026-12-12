@@ -49,6 +49,9 @@ form button,#fs{font-size:18px;padding:12px 18px;border-radius:12px;border:0;bac
 #web small{display:block;font-size:min(3.6vw,2.2vh);font-weight:600;opacity:.8}
 #web strong{display:block;white-space:nowrap;font-size:min(4.6vw,3vh);line-height:1.1}
 #web em{margin-left:auto;font-style:normal;font-size:min(7vw,4.5vh);font-weight:800}
+#upd{display:none;flex:none;max-width:34%;font-size:15px;overflow-wrap:anywhere;line-height:1.15;padding:8px 10px;border-radius:12px;border:1px solid var(--acc);background:var(--card);color:var(--acc);font-weight:700}
+#upd small{display:block;font-weight:400;color:var(--dim);font-size:12px}
+#msg{position:fixed;left:50%;top:14px;transform:translateX(-50%);max-width:90%;min-width:70%;background:#222a36;color:var(--ink);border:1px solid var(--acc);padding:12px 16px;border-radius:14px;font-size:17px;display:none;z-index:9;text-align:center}
 #fs{flex:none;max-width:32%;font-size:16px;line-height:1.15;padding:8px 10px}
 body.typing #clock,body.typing #wx,body.typing #foot{display:none}
 body.typing #app{grid-template-rows:auto 1fr!important;grid-template-columns:minmax(0,1fr)!important}
@@ -87,7 +90,9 @@ body.typing #tasks{grid-column:1!important}
   <div id="foot">
     <a id="web" href="https://www.foxprof.club" target="_blank" rel="noopener"><div><small id="webL"></small><strong>www.foxprof.club</strong></div><em>›</em></a>
     <button id="fs"></button>
+    <button id="upd"></button>
   </div>
+  <div id="msg" role="status"></div>
 </div>
 <script>
 {
@@ -96,23 +101,23 @@ body.typing #tasks{grid-column:1!important}
 const DEF={lat:48.55,lon:12.17,name:'Kumhausen'};
 
 const LANGS={
- de:{n:'🇩🇪 Deutsch',loc:'de-DE',t:'Aufgaben für heute',ph:'Neue Aufgabe…',add:'Hinzufügen',fs:'Vollbild',ld:'Wetter wird geladen…',na:'Wetter nicht verfügbar (Internet prüfen)',wind:'Wind',del:'Löschen',ed:'Bearbeiten',web:'Besuchen Sie meine Webseite',tz:'Automatisch (Telefon)',
+ de:{n:'🇩🇪 Deutsch',loc:'de-DE',t:'Aufgaben für heute',ph:'Neue Aufgabe…',add:'Hinzufügen',fs:'Vollbild',ld:'Wetter wird geladen…',na:'Wetter nicht verfügbar (Internet prüfen)',wind:'Wind',del:'Löschen',ed:'Bearbeiten',web:'Besuchen Sie meine Webseite',tz:'Automatisch (Telefon)',u:['Aktualisieren','Suche nach Updates…','Du hast die neueste Version.','Update wird heruntergeladen… ','Installation – bitte bestätigen.','Update fehlgeschlagen. Internet prüfen.','Bitte „Apps aus dieser Quelle zulassen“ aktivieren und erneut tippen.'],
   w:['klar','überwiegend klar','teilweise bewölkt','bedeckt','Nebel','Nieselregen','Regen','gefrierender Regen','Schneefall','Regenschauer','Schneeschauer','Gewitter']},
- en:{n:'🇬🇧 English',loc:'en-GB',t:'Tasks for today',ph:'New task…',add:'Add',fs:'Fullscreen',ld:'Loading weather…',na:'Weather unavailable (check internet)',wind:'wind',del:'Delete',ed:'Edit',web:'Visit my website',tz:'Automatic (phone)',
+ en:{n:'🇬🇧 English',loc:'en-GB',t:'Tasks for today',ph:'New task…',add:'Add',fs:'Fullscreen',ld:'Loading weather…',na:'Weather unavailable (check internet)',wind:'wind',del:'Delete',ed:'Edit',web:'Visit my website',tz:'Automatic (phone)',u:['Update','Checking for updates…','You have the latest version.','Downloading update… ','Installing – please confirm.','Update failed. Check internet.','Please enable “Allow from this source” and tap again.'],
   w:['clear','mostly clear','partly cloudy','overcast','fog','drizzle','rain','freezing rain','snowfall','rain showers','snow showers','thunderstorm']},
- sk:{n:'🇸🇰 Slovenčina',loc:'sk-SK',t:'Úlohy na dnes',ph:'Nová úloha…',add:'Pridať',fs:'Celá obrazovka',ld:'Načítavam počasie…',na:'Počasie nedostupné (skontroluj internet)',wind:'vietor',del:'Zmazať',ed:'Upraviť',web:'Navštívte moju webstránku',tz:'Automaticky (telefón)',
+ sk:{n:'🇸🇰 Slovenčina',loc:'sk-SK',t:'Úlohy na dnes',ph:'Nová úloha…',add:'Pridať',fs:'Celá obrazovka',ld:'Načítavam počasie…',na:'Počasie nedostupné (skontroluj internet)',wind:'vietor',del:'Zmazať',ed:'Upraviť',web:'Navštívte moju webstránku',tz:'Automaticky (telefón)',u:['Aktualizovať','Hľadám aktualizácie…','Máš najnovšiu verziu.','Sťahujem aktualizáciu… ','Inštalácia – potvrď prosím.','Aktualizácia zlyhala. Skontroluj internet.','Zapni „Povoliť z tohto zdroja“ a ťukni znova.'],
   w:['jasno','prevažne jasno','polooblačno','zamračené','hmla','mrholenie','dážď','mrznúci dážď','sneženie','prehánky','snehové prehánky','búrka']},
- hr:{n:'🇭🇷 Hrvatski',loc:'hr-HR',t:'Zadaci za danas',ph:'Novi zadatak…',add:'Dodaj',fs:'Cijeli zaslon',ld:'Učitavam vrijeme…',na:'Vrijeme nedostupno (provjeri internet)',wind:'vjetar',del:'Obriši',ed:'Uredi',web:'Posjetite moju web stranicu',tz:'Automatski (telefon)',
+ hr:{n:'🇭🇷 Hrvatski',loc:'hr-HR',t:'Zadaci za danas',ph:'Novi zadatak…',add:'Dodaj',fs:'Cijeli zaslon',ld:'Učitavam vrijeme…',na:'Vrijeme nedostupno (provjeri internet)',wind:'vjetar',del:'Obriši',ed:'Uredi',web:'Posjetite moju web stranicu',tz:'Automatski (telefon)',u:['Ažuriraj','Tražim ažuriranja…','Imaš najnoviju verziju.','Preuzimam ažuriranje… ','Instalacija – molim potvrdi.','Ažuriranje nije uspjelo. Provjeri internet.','Uključi „Dopusti iz ovog izvora“ i dodirni ponovno.'],
   w:['vedro','pretežno vedro','djelomično oblačno','oblačno','magla','rosulja','kiša','ledena kiša','snijeg','pljuskovi','snježni pljuskovi','grmljavina']},
- pl:{n:'🇵🇱 Polski',loc:'pl-PL',t:'Zadania na dziś',ph:'Nowe zadanie…',add:'Dodaj',fs:'Pełny ekran',ld:'Ładowanie pogody…',na:'Pogoda niedostępna (sprawdź internet)',wind:'wiatr',del:'Usuń',ed:'Edytuj',web:'Odwiedź moją stronę',tz:'Automatycznie (telefon)',
+ pl:{n:'🇵🇱 Polski',loc:'pl-PL',t:'Zadania na dziś',ph:'Nowe zadanie…',add:'Dodaj',fs:'Pełny ekran',ld:'Ładowanie pogody…',na:'Pogoda niedostępna (sprawdź internet)',wind:'wiatr',del:'Usuń',ed:'Edytuj',web:'Odwiedź moją stronę',tz:'Automatycznie (telefon)',u:['Aktualizuj','Szukam aktualizacji…','Masz najnowszą wersję.','Pobieram aktualizację… ','Instalacja – potwierdź.','Aktualizacja nieudana. Sprawdź internet.','Włącz „Zezwalaj z tego źródła“ i dotknij ponownie.'],
   w:['bezchmurnie','przeważnie bezchmurnie','częściowe zachmurzenie','pochmurno','mgła','mżawka','deszcz','marznący deszcz','opady śniegu','przelotny deszcz','przelotny śnieg','burza']},
- es:{n:'🇪🇸 Español',loc:'es-ES',t:'Tareas de hoy',ph:'Nueva tarea…',add:'Añadir',fs:'Pantalla completa',ld:'Cargando el tiempo…',na:'Tiempo no disponible (revisa internet)',wind:'viento',del:'Eliminar',ed:'Editar',web:'Visita mi página web',tz:'Automático (teléfono)',
+ es:{n:'🇪🇸 Español',loc:'es-ES',t:'Tareas de hoy',ph:'Nueva tarea…',add:'Añadir',fs:'Pantalla completa',ld:'Cargando el tiempo…',na:'Tiempo no disponible (revisa internet)',wind:'viento',del:'Eliminar',ed:'Editar',web:'Visita mi página web',tz:'Automático (teléfono)',u:['Actualizar','Buscando actualizaciones…','Tienes la última versión.','Descargando actualización… ','Instalando – confirma, por favor.','Error al actualizar. Revisa internet.','Activa «Permitir de esta fuente» y vuelve a tocar.'],
   w:['despejado','mayormente despejado','parcialmente nublado','cubierto','niebla','llovizna','lluvia','lluvia helada','nieve','chubascos','chubascos de nieve','tormenta']},
- it:{n:'🇮🇹 Italiano',loc:'it-IT',t:'Attività di oggi',ph:'Nuova attività…',add:'Aggiungi',fs:'Schermo intero',ld:'Caricamento meteo…',na:'Meteo non disponibile (controlla internet)',wind:'vento',del:'Elimina',ed:'Modifica',web:'Visita il mio sito',tz:'Automatico (telefono)',
+ it:{n:'🇮🇹 Italiano',loc:'it-IT',t:'Attività di oggi',ph:'Nuova attività…',add:'Aggiungi',fs:'Schermo intero',ld:'Caricamento meteo…',na:'Meteo non disponibile (controlla internet)',wind:'vento',del:'Elimina',ed:'Modifica',web:'Visita il mio sito',tz:'Automatico (telefono)',u:['Aggiorna','Ricerca aggiornamenti…','Hai l’ultima versione.','Download aggiornamento… ','Installazione – conferma.','Aggiornamento non riuscito. Controlla internet.','Attiva «Consenti da questa fonte» e tocca di nuovo.'],
   w:['sereno','prevalentemente sereno','parzialmente nuvoloso','coperto','nebbia','pioviggine','pioggia','pioggia gelata','neve','rovesci','rovesci di neve','temporale']},
- fr:{n:'🇫🇷 Français',loc:'fr-FR',t:'Tâches du jour',ph:'Nouvelle tâche…',add:'Ajouter',fs:'Plein écran',ld:'Chargement de la météo…',na:'Météo indisponible (vérifiez internet)',wind:'vent',del:'Supprimer',ed:'Modifier',web:'Visitez mon site web',tz:'Automatique (téléphone)',
+ fr:{n:'🇫🇷 Français',loc:'fr-FR',t:'Tâches du jour',ph:'Nouvelle tâche…',add:'Ajouter',fs:'Plein écran',ld:'Chargement de la météo…',na:'Météo indisponible (vérifiez internet)',wind:'vent',del:'Supprimer',ed:'Modifier',web:'Visitez mon site web',tz:'Automatique (téléphone)',u:['Mettre à jour','Recherche de mises à jour…','Tu as la dernière version.','Téléchargement… ','Installation – merci de confirmer.','Échec de la mise à jour. Vérifie internet.','Active « Autoriser cette source » puis touche à nouveau.'],
   w:['dégagé','plutôt dégagé','partiellement nuageux','couvert','brouillard','bruine','pluie','pluie verglaçante','neige','averses','averses de neige','orage']},
- sv:{n:'🇸🇪 Svenska',loc:'sv-SE',t:'Uppgifter för idag',ph:'Ny uppgift…',add:'Lägg till',fs:'Helskärm',ld:'Laddar väder…',na:'Väder ej tillgängligt (kontrollera internet)',wind:'vind',del:'Ta bort',ed:'Redigera',web:'Besök min webbplats',tz:'Automatiskt (telefon)',
+ sv:{n:'🇸🇪 Svenska',loc:'sv-SE',t:'Uppgifter för idag',ph:'Ny uppgift…',add:'Lägg till',fs:'Helskärm',ld:'Laddar väder…',na:'Väder ej tillgängligt (kontrollera internet)',wind:'vind',del:'Ta bort',ed:'Redigera',web:'Besök min webbplats',tz:'Automatiskt (telefon)',u:['Uppdatera','Söker efter uppdateringar…','Du har den senaste versionen.','Laddar ner uppdatering… ','Installerar – bekräfta.','Uppdateringen misslyckades. Kontrollera internet.','Aktivera ”Tillåt från den här källan” och tryck igen.'],
   w:['klart','mestadels klart','växlande molnighet','mulet','dimma','duggregn','regn','underkylt regn','snöfall','regnskurar','snöbyar','åska']}
 };
 // WMO kód → [ikona, index skupiny]
@@ -137,7 +142,7 @@ $('lang').addEventListener('change',e=>{lang=e.target.value;L=LANGS[lang];set('w
 
 function applyLang(){
   document.documentElement.lang=lang;
-  $('tH').textContent=L.t; $('new').placeholder=L.ph; $('addB').textContent=L.add; $('fs').textContent=L.fs; $('webL').textContent=L.web; $('tz').setAttribute('aria-label',L.tz); fillTZ();
+  $('tH').textContent=L.t; $('new').placeholder=L.ph; $('addB').textContent=L.add; $('fs').textContent=L.fs; $('webL').textContent=L.web; $('tz').setAttribute('aria-label',L.tz); updLabel(); fillTZ();
   tick(); drawWx(); render();
 }
 
@@ -194,7 +199,7 @@ async function weather(){
   }
   try{
     const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${pos.lat}&longitude=${pos.lon}&current=temperature_2m,weather_code,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min&timezone=auto`);
-    wxData=await r.json();
+    const j=await r.json(); if(!j||!j.current) throw 0; wxData=j;
   }catch(e){ if(!wxData) wxData=false; }
   drawWx();
 }
@@ -256,6 +261,19 @@ $('add').addEventListener('submit',e=>{
 const isField=el=>el&&(el.id==='new'||el.id==='edIn');
 document.addEventListener('focusin',e=>{ if(isField(e.target)){ document.body.classList.add('typing'); setTimeout(()=>{try{e.target.scrollIntoView({block:'center'})}catch(x){}},300); } });
 document.addEventListener('focusout',()=>{ setTimeout(()=>{ if(!isField(document.activeElement)) document.body.classList.remove('typing'); },200); });
+
+// aktualizácia aplikácie z GitHubu (len v Android aplikácii)
+const app=window.WDFOXApp;
+function updLabel(){ if(!app) return; let v=''; try{v=app.version()}catch(e){} $('upd').innerHTML=`⟳ ${esc(L.u[0])}${v?`<small>v${esc(v)}</small>`:''}`; }
+let msgT;
+function showMsg(t,keep){ const m=$('msg'); m.textContent=t; m.style.display='block'; clearTimeout(msgT); if(!keep) msgT=setTimeout(()=>m.style.display='none',5000); }
+window.wdfoxUpd=st=>{
+  const [k,pc]=String(st).split(':');
+  const map={checking:1,latest:2,downloading:3,installing:4,error:5,perm:6};
+  const i=map[k]; if(!i) return;
+  showMsg(L.u[i]+(k==='downloading'?(pc||0)+' %':''), k==='checking'||k==='downloading');
+};
+if(app){ $('upd').style.display='block'; $('upd').addEventListener('click',()=>{ try{app.check()}catch(e){showMsg(L.u[5])} }); }
 
 async function keepAwake(){try{await navigator.wakeLock.request('screen')}catch(e){}}
 $('fs').addEventListener('click',async()=>{try{await document.documentElement.requestFullscreen()}catch(e){} keepAwake();});
