@@ -1,18 +1,20 @@
 <!DOCTYPE html>
-<html lang="de">
+<html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>WDFOX Dashboard – kostenlos herunterladen</title>
+<title>WDFOX Dashboard</title>
 <meta name="description" content="Handy als Dashboard: Uhr, Wetter nach Standort, Aufgaben, Akkustand, Zeitzone – in 9 Sprachen. Kostenlos von WDFOX WebDesign.">
 <meta property="og:title" content="WDFOX Dashboard – Handy als Info-Display">
 <meta property="og:description" content="Uhr, Wetter, Aufgaben, Akku – 9 Sprachen. Kostenlos herunterladen.">
 <meta property="og:image" content="https://peterferenc246-design.github.io/nastenka/WDFOX_Nastenka.gif">
 <style>
-:root{--bg:#0e1116;--ink:#f2f4f7;--dim:#8a93a3;--acc:#ff7a1a;--card:#171c24}
-*{box-sizing:border-box}
+:root{--bg:#0e1116;--ink:#f2f4f7;--dim:#8a93a3;--acc:#ff7a1a;--card:#171c24;--line:#2a313d}
+*{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,Segoe UI,Roboto,sans-serif}
-main{max-width:980px;margin:0 auto;padding:28px 18px 48px;display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
+header{max-width:980px;margin:0 auto;padding:16px 18px 0;display:flex;justify-content:flex-end}
+select{font-size:16px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+main{max-width:980px;margin:0 auto;padding:12px 18px 48px;display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
 @media(min-width:820px){main{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center}}
 h1{font-size:clamp(32px,6vw,48px);line-height:1.05;margin:0 0 12px}
 h1 b{color:var(--acc)}
@@ -21,32 +23,58 @@ ul{padding-left:20px;margin:14px 0 22px}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
 .btns a{display:inline-block;padding:14px 20px;border-radius:14px;font-weight:700;text-decoration:none;min-height:48px}
 .dl{background:var(--acc);color:#111}
-.run{background:var(--card);color:var(--ink);border:1px solid #2a313d}
+.run{background:var(--card);color:var(--ink);border:1px solid var(--line)}
 video{width:100%;max-width:360px;border-radius:24px;display:block;margin:0 auto;border:8px solid #222}
-.sk{border-top:1px solid #2a313d;padding-top:16px;margin-top:18px;font-size:15px}
 footer{text-align:center;color:var(--dim);font-size:14px;padding:0 0 28px}
 footer a{color:var(--acc)}
 </style>
 </head>
 <body>
+<header><select id="lang" aria-label="Language"></select></header>
 <main>
   <section>
     <h1>WD<b>FOX</b> Dashboard</h1>
-    <p>Mach dein Handy zum Info-Display für Küche, Flur oder Büro.</p>
-    <ul>
-      <li>Große Uhr, Datum und Zeitzone (automatisch oder wählbar)</li>
-      <li>Wetter nach Standort des Handys</li>
-      <li>Eigene Aufgabenliste – bleibt nur auf deinem Gerät</li>
-      <li>Akkustand, Vollbild, 9 Sprachen</li>
-    </ul>
+    <p id="intro">Mach dein Handy zum Info-Display für Küche, Flur oder Büro.</p>
+    <ul id="feat"></ul>
     <div class="btns">
-      <a class="dl" href="Nastenka_WDFOX.html" download>⬇ Herunterladen</a>
-      <a class="run" href="app.html">▶ Online starten</a>
+      <a class="dl" href="Nastenka_WDFOX.html" download>⬇ <span id="dl">Herunterladen</span></a>
+      <a class="run" href="app.html">▶ <span id="run">Online starten</span></a>
     </div>
-    <p class="sk">🇸🇰 Nástenka pre mobil: hodiny, počasie podľa polohy, vlastné úlohy, batéria, 9 jazykov. „Herunterladen“ = stiahnuť súbor, „Online starten“ = spustiť priamo v prehliadači.</p>
   </section>
-  <video src="WDFOX_Nastenka.mp4" autoplay muted loop playsinline poster=""></video>
+  <video src="WDFOX_Nastenka.mp4" autoplay muted loop playsinline></video>
 </main>
 <footer>© WDFOX WebDesign · <a href="https://www.foxprof.club">www.foxprof.club</a></footer>
+<script>
+{
+const T={
+ de:{n:'🇩🇪 Deutsch',i:'Mach dein Handy zum Info-Display für Küche, Flur oder Büro.',f:['Große Uhr, Datum und Zeitzone (automatisch oder wählbar)','Wetter nach Standort des Handys','Eigene Aufgabenliste – bleibt nur auf deinem Gerät','Akkustand, Vollbild, 9 Sprachen'],dl:'Herunterladen',run:'Online starten'},
+ en:{n:'🇬🇧 English',i:'Turn your phone into an info display for the kitchen, hallway or office.',f:['Big clock, date and time zone (automatic or selectable)','Weather for your phone’s location','Your own task list – stays on your device only','Battery level, fullscreen, 9 languages'],dl:'Download',run:'Start online'},
+ sk:{n:'🇸🇰 Slovenčina',i:'Urob si z mobilu informačný displej do kuchyne, chodby alebo kancelárie.',f:['Veľké hodiny, dátum a časové pásmo (automaticky alebo podľa výberu)','Počasie podľa polohy mobilu','Vlastný zoznam úloh – zostáva len v tvojom zariadení','Stav batérie, celá obrazovka, 9 jazykov'],dl:'Stiahnuť',run:'Spustiť online'},
+ hr:{n:'🇭🇷 Hrvatski',i:'Pretvori svoj mobitel u info zaslon za kuhinju, hodnik ili ured.',f:['Veliki sat, datum i vremenska zona (automatski ili po izboru)','Vrijeme prema lokaciji mobitela','Vlastiti popis zadataka – ostaje samo na tvom uređaju','Stanje baterije, cijeli zaslon, 9 jezika'],dl:'Preuzmi',run:'Pokreni online'},
+ pl:{n:'🇵🇱 Polski',i:'Zamień telefon w wyświetlacz informacyjny do kuchni, przedpokoju lub biura.',f:['Duży zegar, data i strefa czasowa (automatycznie lub do wyboru)','Pogoda według lokalizacji telefonu','Własna lista zadań – zostaje tylko na twoim urządzeniu','Stan baterii, pełny ekran, 9 języków'],dl:'Pobierz',run:'Uruchom online'},
+ es:{n:'🇪🇸 Español',i:'Convierte tu móvil en una pantalla informativa para la cocina, el pasillo o la oficina.',f:['Reloj grande, fecha y zona horaria (automática o a elegir)','El tiempo según la ubicación del móvil','Tu propia lista de tareas – solo en tu dispositivo','Nivel de batería, pantalla completa, 9 idiomas'],dl:'Descargar',run:'Abrir online'},
+ it:{n:'🇮🇹 Italiano',i:'Trasforma il tuo telefono in un display informativo per cucina, ingresso o ufficio.',f:['Orologio grande, data e fuso orario (automatico o a scelta)','Meteo in base alla posizione del telefono','La tua lista di attività – resta solo sul tuo dispositivo','Livello batteria, schermo intero, 9 lingue'],dl:'Scarica',run:'Avvia online'},
+ fr:{n:'🇫🇷 Français',i:'Transforme ton téléphone en écran d’information pour la cuisine, l’entrée ou le bureau.',f:['Grande horloge, date et fuseau horaire (automatique ou au choix)','Météo selon la position du téléphone','Ta propre liste de tâches – reste uniquement sur ton appareil','Niveau de batterie, plein écran, 9 langues'],dl:'Télécharger',run:'Lancer en ligne'},
+ sv:{n:'🇸🇪 Svenska',i:'Gör din mobil till en infoskärm för köket, hallen eller kontoret.',f:['Stor klocka, datum och tidszon (automatisk eller valbar)','Väder efter mobilens plats','Egen uppgiftslista – stannar bara på din enhet','Batterinivå, helskärm, 9 språk'],dl:'Ladda ner',run:'Starta online'}
+};
+const $=id=>document.getElementById(id);
+const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+function phoneLang(){
+  const list=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||''];
+  for(const l of list){const c=String(l).slice(0,2).toLowerCase(); if(T[c]) return c;}
+  return 'en';
+}
+let lang=get('wdfox-lang'); if(!T[lang]) lang=phoneLang();
+$('lang').innerHTML=Object.entries(T).map(([k,v])=>`<option value="${k}">${v.n}</option>`).join('');
+function apply(){
+  const L=T[lang]; document.documentElement.lang=lang; $('lang').value=lang;
+  $('intro').textContent=L.i; $('dl').textContent=L.dl; $('run').textContent=L.run;
+  $('feat').innerHTML=L.f.map(x=>`<li>${x}</li>`).join('');
+}
+$('lang').addEventListener('change',e=>{lang=e.target.value;set('wdfox-lang',lang);apply();});
+apply();
+}
+</script>
 </body>
 </html>
