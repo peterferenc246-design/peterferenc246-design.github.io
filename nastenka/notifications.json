@@ -1,6 +1,37 @@
 {
   "items": [
     {
+      "id": "android-15-6",
+      "date": "2026-12-13",
+      "expires": "2027-01-13T00:00:00Z",
+      "body": {
+        "sk": "WDFOX 1.5 pre Android je dostupný. Nový zvonček zobrazuje oznamy, keď je nástenka otvorená. Vo verzii 1.4 ťuknite dole na „Aktualizovať“. Aplikáciu neodinštalujte.",
+        "de": "WDFOX 1.5 für Android ist verfügbar. Die neue Glocke zeigt Meldungen im geöffneten Dashboard. In Version 1.4 unten auf „Aktualisieren“ tippen. Die App nicht deinstallieren.",
+        "en": "WDFOX 1.5 for Android is available. The new bell shows notices while the dashboard is open. In 1.4, tap Update at the bottom. Keep the app installed.",
+        "hr": "Dostupan je WDFOX 1.5 za Android. Zvonce prikazuje obavijesti dok je ploča otvorena. U verziji 1.4 pri dnu dodirnite „Ažuriraj”. Nemojte deinstalirati aplikaciju.",
+        "pl": "WDFOX 1.5 na Androida jest dostępny. Dzwonek pokazuje powiadomienia, gdy panel jest otwarty. W wersji 1.4 dotknij „Aktualizuj” na dole. Nie odinstalowuj aplikacji.",
+        "es": "Ya está disponible WDFOX 1.5 para Android. La campana muestra avisos con el panel abierto. En la versión 1.4 toca «Actualizar» abajo. No desinstales la aplicación.",
+        "it": "WDFOX 1.5 per Android è disponibile. La campanella mostra gli avvisi quando il pannello è aperto. Nella versione 1.4 tocca «Aggiorna» in basso. Non disinstallare l’app.",
+        "fr": "WDFOX 1.5 pour Android est disponible. La cloche affiche les notifications quand le tableau de bord est ouvert. Dans la version 1.4, touchez « Mettre à jour » en bas. Ne désinstallez pas l’application.",
+        "sv": "WDFOX 1.5 för Android är tillgänglig. Klockikonen visar aviseringar när panelen är öppen. Tryck på ”Uppdatera” längst ned i version 1.4. Avinstallera inte appen.",
+        "bg": "WDFOX 1.5 за Android е наличен. Камбанката показва известия при отворено табло. Във версия 1.4 натиснете „Обнови“ долу. Не деинсталирайте приложението.",
+        "cs": "WDFOX 1.5 pro Android je k dispozici. Zvonek zobrazuje oznámení při otevřené nástěnce. Ve verzi 1.4 klepněte dole na „Aktualizovat“. Aplikaci neodinstalovávejte.",
+        "da": "WDFOX 1.5 til Android er klar. Klokken viser beskeder, når panelet er åbent. Tryk på ”Opdater” nederst i version 1.4. Afinstaller ikke appen.",
+        "et": "WDFOX 1.5 Androidile on saadaval. Kelluke näitab teavitusi avatud töölaual. Versioonis 1.4 puudutage all nuppu „Uuenda“. Ärge eemaldage rakendust.",
+        "el": "Το WDFOX 1.5 για Android είναι διαθέσιμο. Το καμπανάκι δείχνει ειδοποιήσεις όταν ο πίνακας είναι ανοιχτός. Στην έκδοση 1.4 πατήστε «Ενημέρωση» κάτω. Μην απεγκαταστήσετε την εφαρμογή.",
+        "ga": "Tá WDFOX 1.5 ar fáil do Android. Taispeánann an clog fógraí agus an deais ar oscailt. I leagan 1.4 tapáil “Nuashonraigh” ag an mbun. Ná díshuiteáil an aip.",
+        "lv": "Pieejams WDFOX 1.5 Android ierīcēm. Zvaniņš rāda paziņojumus, kamēr panelis ir atvērts. Versijā 1.4 apakšā pieskarieties „Atjaunināt”. Neatinstalējiet lietotni.",
+        "lt": "Jau yra WDFOX 1.5 „Android“ įrenginiams. Varpelis rodo pranešimus, kai skydelis atidarytas. 1.4 versijoje apačioje palieskite „Atnaujinti“. Nepašalinkite programėlės.",
+        "hu": "Elérhető a WDFOX 1.5 Androidra. A csengő a megnyitott irányítópulton jelzi az értesítéseket. Az 1.4-es verzióban koppintson alul a „Frissítés” gombra. Ne távolítsa el az alkalmazást.",
+        "mt": "WDFOX 1.5 għal Android issa disponibbli. Il-qanpiena turi notifiki meta d-dashboard ikun miftuħ. Fil-verżjoni 1.4 agħfas “Aġġorna” isfel. Tneħħix l-app.",
+        "nl": "WDFOX 1.5 voor Android is beschikbaar. De bel toont meldingen zolang het dashboard open is. Tik in versie 1.4 onderaan op ‘Bijwerken’. Verwijder de app niet.",
+        "pt": "O WDFOX 1.5 para Android já está disponível. O sino mostra avisos com o painel aberto. Na versão 1.4 toque em «Atualizar» em baixo. Não desinstale a aplicação.",
+        "ro": "WDFOX 1.5 pentru Android este disponibil. Clopoțelul arată notificări când panoul este deschis. În versiunea 1.4 apasă „Actualizează” în partea de jos. Nu dezinstala aplicația.",
+        "sl": "WDFOX 1.5 za Android je na voljo. Zvonec prikazuje obvestila, ko je plošča odprta. V različici 1.4 spodaj tapnite »Posodobi«. Aplikacije ne odstranite.",
+        "fi": "WDFOX 1.5 on saatavilla Androidille. Kello näyttää ilmoitukset, kun hallintapaneeli on auki. Napauta versiossa 1.4 alareunasta ”Päivitä”. Älä poista sovellusta."
+      }
+    },
+    {
       "id": "guide-20261213",
       "date": "2026-12-13",
       "action": "guide",
