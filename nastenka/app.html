@@ -76,6 +76,33 @@ body.typing #tasks{grid-column:1!important}
 header{align-items:center;gap:16px}header #lang{max-width:calc(100% - 60px)}
 #right{min-width:0}#right #lang{min-width:0;max-width:100%}
 @media(max-width:540px){#top{flex-wrap:wrap}#right{flex:1 1 145px}#right #lang{flex:1 1 110px}#right #bat{flex:none}#right #noticeBell{margin-right:4px}#right:has(#bat[style*="flex"]){flex-basis:218px}}
+/* Public WDFOX navigation */
+#navBox{position:relative;flex:none;justify-self:end;z-index:8}
+#navToggle{display:grid;place-items:center;cursor:pointer;width:46px;height:46px;box-sizing:border-box;padding:0;border:1px solid var(--line);border-radius:13px;background:var(--card);color:var(--acc)}
+#navToggle svg{width:26px;height:26px}
+#navToggle path{transform-origin:12px 12px;transition:transform .16s ease,opacity .16s ease}
+#navToggle[aria-expanded="true"]{border-color:var(--acc)}
+#navToggle[aria-expanded="true"] path:first-child{transform:rotate(45deg) translateY(6px)}
+#navToggle[aria-expanded="true"] path:nth-child(2){opacity:0}
+#navToggle[aria-expanded="true"] path:last-child{transform:rotate(-45deg) translateY(-6px)}
+#navLinks[hidden]{display:none}
+#navLinks{position:absolute;top:calc(100% + 8px);right:0;width:min(310px,90vw);border-radius:16px;background:var(--card);border:1px solid #394352;padding:6px;box-shadow:0 12px 36px #0009;max-height:70vh;overflow:auto}
+#navLinks a{display:flex;align-items:center;gap:12px;min-height:50px;padding:12px;color:var(--ink);font:600 16px/1.35 system-ui;text-decoration:none;border-radius:10px;overflow-wrap:anywhere}
+#navLinks a+a{margin-top:3px}
+#navLinks a:hover,#navLinks a:focus-visible,#navToggle:hover{background:#282f3a}
+#navLinks svg{width:22px;height:22px;flex:none;color:var(--acc)}
+#navBox :focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+@media(prefers-reduced-motion:reduce){#navToggle path{transition:none}}
+#top{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;column-gap:clamp(10px,2.5vw,24px)}
+#right{justify-content:flex-end}
+@media(max-width:680px){
+ #top{grid-template-columns:minmax(0,1fr) auto;row-gap:12px}
+ #brand{grid-area:1/1;justify-self:start}
+ #navBox{grid-area:1/2}
+ #right{grid-area:2/1/3/-1;width:100%;gap:clamp(8px,3vw,16px)}
+ #right #lang{flex:1 1 0;min-width:0}
+ #right #bat{margin-right:auto}
+}
 </style>
 </head>
 <body>
@@ -98,6 +125,21 @@ header{align-items:center;gap:16px}header #lang{max-width:calc(100% - 60px)}
       <div><div id="bn">WD<b>FOX</b></div><div id="bs">WebDesign</div></div>
     </a>
     <div id="right"><div id="bat"><i><b id="batF"></b></i><span id="batT"></span></div><button id="noticeBell" type="button" aria-haspopup="dialog" aria-controls="noticePanel" aria-expanded="false"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10a7 7 0 0 1 14 0c0 5 2 5 2 7H3c0-2 2-2 2-7ZM10 20a2.3 2.3 0 0 0 4 0M12 2V1"/></svg><span id="noticeCount" aria-live="polite" hidden></span></button><select id="lang" aria-label="Language"></select></div>
+    <div id="navBox">
+      <button type="button" id="navToggle" aria-controls="navLinks" aria-expanded="false" aria-label="Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18"/><path d="M3 12h18"/><path d="M3 18h18"/></svg>
+      </button>
+      <nav id="navLinks" aria-label="WDFOX" hidden>
+        <a id="navDashboard" href="https://peterferenc246-design.github.io/nastenka/" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          <span>Dashboard</span>
+        </a>
+        <a id="navOnline" href="https://peterferenc246-design.github.io/nastenka/app.html" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.3" ry="9.5"/><path d="M2.5 12h19"/></svg>
+          <span id="navOnlineText">Open web app</span>
+        </a>
+      </nav>
+    </div>
   </div>
   <div id="clock"><div id="time">--:--</div><div id="date"></div><div id="tzrow"><select id="tz"></select></div></div>
   <div id="wx"><div id="wxI">⏳</div><div><div id="wxT">--°</div><div id="wxD"></div></div></div>
@@ -118,6 +160,36 @@ header{align-items:center;gap:16px}header #lang{max-width:calc(100% - 60px)}
 <script>
 {
 // WDFOX notice inbox. All actions are local, no server-supplied links or HTML.
+const publicNavigation=(()=>{
+ const labels={"sk":["Menu","Otvoriť webovú aplikáciu"],"de":["Menü","Web-App öffnen"],"en":["Menu","Open web app"],"hr":["Izbornik","Otvori web-aplikaciju"],"pl":["Menu","Otwórz aplikację internetową"],"es":["Menú","Abrir aplicación web"],"it":["Menu","Apri l’app web"],"fr":["Menu","Ouvrir l’application web"],"sv":["Meny","Öppna webbappen"],"bg":["Меню","Отвори уеб приложението"],"cs":["Nabídka","Otevřít webovou aplikaci"],"da":["Menu","Åbn webappen"],"et":["Menüü","Ava veebirakendus"],"el":["Μενού","Άνοιγμα εφαρμογής ιστού"],"ga":["Roghchlár","Oscail an aip ghréasáin"],"lv":["Izvēlne","Atvērt tīmekļa lietotni"],"lt":["Meniu","Atidaryti žiniatinklio programėlę"],"hu":["Menü","Webalkalmazás megnyitása"],"mt":["Menu","Iftaħ l-app tal-web"],"nl":["Menu","Webapp openen"],"pt":["Menu","Abrir aplicação Web"],"ro":["Meniu","Deschide aplicația web"],"sl":["Meni","Odpri spletno aplikacijo"],"fi":["Valikko","Avaa verkkosovellus"]};
+ const base='https://peterferenc246-design.github.io/nastenka/';
+ const byId=id=>document.getElementById(id);
+ const box=byId('navBox'), toggle=byId('navToggle'), links=byId('navLinks');
+ const first=byId('navDashboard'), last=byId('navOnline');
+ function show(open){
+  links.hidden=!open;
+  toggle.setAttribute('aria-expanded',String(open));
+ }
+ toggle.addEventListener('click',()=>show(links.hidden));
+ links.addEventListener('click',()=>show(false));
+ document.addEventListener('click',e=>{if(!links.hidden&&!box.contains(e.target))show(false)});
+ document.addEventListener('focusin',e=>{if(!links.hidden&&!box.contains(e.target))show(false)});
+ document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&!links.hidden){show(false);toggle.focus();return}
+  if(!box.contains(e.target)||!['ArrowDown','ArrowUp'].includes(e.key))return;
+  e.preventDefault();show(true);
+  if(e.target===toggle)(e.key==='ArrowDown'?first:last).focus();
+  else (e.target===first?last:first).focus();
+ });
+ window.addEventListener('pagehide',()=>show(false));
+ return code=>{
+  const key=Object.prototype.hasOwnProperty.call(labels,code)?code:'en';
+  toggle.setAttribute('aria-label',labels[key][0]);
+  byId('navOnlineText').textContent=labels[key][1];
+  first.href=base+'?lang='+key;
+  last.href=base+'app.html?lang='+key;
+ };
+})();
 const noticeCenter=(()=>{
  const words={"sk":["Oznámenia","Označiť všetko ako prečítané","Zavrieť","Nová verzia pre Android","Žiadne oznámenia","Nové oznamy sa nepodarilo načítať.","Skúsiť znova"],"de":["Benachrichtigungen","Alle als gelesen markieren","Schließen","Neue Android-Version","Keine Benachrichtigungen","Neue Meldungen konnten nicht geladen werden.","Erneut versuchen"],"en":["Notifications","Mark all as read","Close","New Android version","No notifications","Could not load new notifications.","Try again"],"hr":["Obavijesti","Označi sve kao pročitano","Zatvori","Nova verzija za Android","Nema obavijesti","Nove obavijesti nije moguće učitati.","Pokušaj ponovno"],"pl":["Powiadomienia","Oznacz wszystkie jako przeczytane","Zamknij","Nowa wersja na Androida","Brak powiadomień","Nie udało się pobrać nowych powiadomień.","Spróbuj ponownie"],"es":["Notificaciones","Marcar todas como leídas","Cerrar","Nueva versión para Android","No hay notificaciones","No se pudieron cargar las notificaciones nuevas.","Reintentar"],"it":["Notifiche","Segna tutte come lette","Chiudi","Nuova versione per Android","Nessuna notifica","Impossibile caricare le nuove notifiche.","Riprova"],"fr":["Notifications","Tout marquer comme lu","Fermer","Nouvelle version Android","Aucune notification","Impossible de charger les nouvelles notifications.","Réessayer"],"sv":["Aviseringar","Markera alla som lästa","Stäng","Ny Android-version","Inga aviseringar","Det gick inte att läsa in nya aviseringar.","Försök igen"],"bg":["Известия","Отбележи всички като прочетени","Затвори","Нова версия за Android","Няма известия","Новите известия не се заредиха.","Опитай пак"],"cs":["Oznámení","Označit vše jako přečtené","Zavřít","Nová verze pro Android","Žádná oznámení","Nová oznámení se nepodařilo načíst.","Zkusit znovu"],"da":["Beskeder","Markér alle som læst","Luk","Ny Android-version","Ingen beskeder","Nye beskeder kunne ikke indlæses.","Prøv igen"],"et":["Teavitused","Märgi kõik loetuks","Sulge","Uus Androidi versioon","Teavitusi pole","Uusi teavitusi ei saanud laadida.","Proovi uuesti"],"el":["Ειδοποιήσεις","Σήμανση όλων ως αναγνωσμένων","Κλείσιμο","Νέα έκδοση για Android","Δεν υπάρχουν ειδοποιήσεις","Δεν ήταν δυνατή η φόρτωση νέων ειδοποιήσεων.","Δοκιμή ξανά"],"ga":["Fógraí","Marcáil gach ceann mar léite","Dún","Leagan nua Android","Gan fógraí","Níorbh fhéidir fógraí nua a lódáil.","Bain triail eile as"],"lv":["Paziņojumi","Atzīmēt visus kā lasītus","Aizvērt","Jauna Android versija","Nav paziņojumu","Neizdevās ielādēt jaunos paziņojumus.","Mēģināt vēlreiz"],"lt":["Pranešimai","Pažymėti visus kaip skaitytus","Uždaryti","Nauja „Android“ versija","Nėra pranešimų","Nepavyko įkelti naujų pranešimų.","Bandyti dar kartą"],"hu":["Értesítések","Összes megjelölése olvasottként","Bezárás","Új Android-verzió","Nincsenek értesítések","Az új értesítések betöltése nem sikerült.","Újra"],"mt":["Notifiki","Immarka kollox bħala moqri","Agħlaq","Verżjoni ġdida għal Android","Ebda notifika","Ma setgħux jitgħabbew notifiki ġodda.","Erġa’ pprova"],"nl":["Meldingen","Alles als gelezen markeren","Sluiten","Nieuwe Android-versie","Geen meldingen","Nieuwe meldingen konden niet worden geladen.","Opnieuw proberen"],"pt":["Notificações","Marcar todas como lidas","Fechar","Nova versão para Android","Sem notificações","Não foi possível carregar as novas notificações.","Tentar novamente"],"ro":["Notificări","Marchează totul ca citit","Închide","Versiune nouă pentru Android","Nu există notificări","Nu s-au putut încărca notificările noi.","Încearcă din nou"],"sl":["Obvestila","Označi vse kot prebrano","Zapri","Nova različica za Android","Ni obvestil","Novih obvestil ni bilo mogoče naložiti.","Poskusi znova"],"fi":["Ilmoitukset","Merkitse kaikki luetuiksi","Sulje","Uusi Android-versio","Ei ilmoituksia","Uusien ilmoitusten lataaminen epäonnistui.","Yritä uudelleen"]};
  const base='https://peterferenc246-design.github.io/nastenka/';
@@ -525,7 +597,7 @@ $('lang').value=lang;
 $('lang').addEventListener('change',e=>{lang=e.target.value;L=LANGS[lang];set('wdfox-lang',lang);if(location.protocol==='https:'&&location.search.includes('lang='))history.replaceState(null,'',location.pathname+'?lang='+lang+location.hash);applyLang();});
 
 function applyLang(){
-  document.documentElement.lang=lang; showUpdateGuide(lang);
+  document.documentElement.lang=lang; showUpdateGuide(lang); publicNavigation(lang);
   $('tH').textContent=L.t; $('new').placeholder=L.ph; $('addB').textContent=L.add; $('fs').textContent=L.fs; $('webL').textContent=L.web; $('tz').setAttribute('aria-label',L.tz); updLabel(); noticeCenter(lang); fillTZ();
   tick(); drawWx(); render(); renderKT();
 }
