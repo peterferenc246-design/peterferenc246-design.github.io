@@ -1,0 +1,35 @@
+{
+  "items": [
+    {
+      "id": "guide-20261213",
+      "date": "2026-12-13",
+      "action": "guide",
+      "body": {
+        "sk": "Návod na aktualizáciu nájdete priamo v nástenke.",
+        "de": "Die Anleitung zum Aktualisieren finden Sie jetzt direkt im Dashboard.",
+        "en": "The update guide is now available right in your dashboard.",
+        "hr": "Upute za ažuriranje sada su dostupne na nadzornoj ploči.",
+        "pl": "Instrukcja aktualizacji jest teraz dostępna bezpośrednio w panelu.",
+        "es": "Ya puedes consultar la guía de actualización en el panel.",
+        "it": "La guida all’aggiornamento è ora disponibile nel pannello.",
+        "fr": "Le guide de mise à jour est désormais disponible dans le tableau de bord.",
+        "sv": "Uppdateringsguiden finns nu direkt i panelen.",
+        "bg": "Указанията за обновяване вече са на таблото.",
+        "cs": "Návod k aktualizaci nyní najdete přímo na nástěnce.",
+        "da": "Du finder nu opdateringsguiden direkte på dit dashboard.",
+        "et": "Uuendamisjuhend on nüüd otse töölaual.",
+        "el": "Ο οδηγός ενημέρωσης είναι πλέον διαθέσιμος στον πίνακα.",
+        "ga": "Tá an treoir nuashonraithe ar fáil anois ar an deais.",
+        "lv": "Atjaunināšanas pamācība tagad ir pieejama informācijas panelī.",
+        "lt": "Atnaujinimo instrukcijas dabar rasite skydelyje.",
+        "hu": "A frissítési útmutató már elérhető az irányítópulton.",
+        "mt": "Il-gwida tal-aġġornament issa tinsab fuq id-dashboard.",
+        "nl": "De updatehandleiding staat nu op je dashboard.",
+        "pt": "O guia de atualização já está disponível no painel.",
+        "ro": "Ghidul de actualizare este acum disponibil în panou.",
+        "sl": "Navodila za posodobitev so zdaj na nadzorni plošči.",
+        "fi": "Päivitysohje on nyt saatavilla suoraan hallintapaneelissa."
+      }
+    }
+  ]
+}

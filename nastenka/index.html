@@ -30,10 +30,27 @@ video{width:100%;max-width:360px;border-radius:24px;display:block;margin:0 auto;
 footer{text-align:center;color:var(--dim);font-size:14px;padding:0 0 28px}
 footer a{color:var(--acc)}
 #update{margin-top:16px}main:has(#update[open]){align-items:start}header select{max-width:100%}#update{grid-column:1/-1;background:var(--card);border:1px solid var(--line);border-radius:16px;scroll-margin:12px;overflow-wrap:anywhere;font:16px/1.5 system-ui;color:var(--ink)}#update summary{display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer;font-weight:700;list-style:none}#update summary::-webkit-details-marker{display:none}#update summary:after{content:'+';color:var(--acc);margin-left:auto;font-size:22px}#update[open]>summary:after,#update details[open]>summary:after{content:'−'}#update>summary:before{content:'↻';color:var(--acc);font-size:24px}#update .steps{max-width:680px;margin:auto;padding:0 16px 16px}#update p{font-size:16px;color:var(--ink);margin:0 0 14px}#update .keep{border-left:3px solid var(--acc);padding:8px 12px;background:var(--bg)}#update ol{padding:0;margin:0;list-style:none;counter-reset:step}#update li{display:block;position:relative;padding:0 0 16px 36px;counter-increment:step;line-height:1.55}#update li:before{content:counter(step);position:absolute;left:0;top:0;width:25px;height:25px;border-radius:50%;text-align:center;background:var(--acc);color:#111;font-weight:800}#update a{display:inline-block;margin-top:10px;padding:11px 14px;border-radius:10px;background:#3ddc84;color:#082719;text-decoration:none;font-weight:700}#update details{border-top:1px solid var(--line)}#update details summary{padding:12px 0;color:var(--acc)}body.typing #update{display:none}
+#noticeBell,#noticePanel button{cursor:pointer;background:var(--card);color:var(--acc);border:1px solid var(--line);font:600 15px/1.35 system-ui;min-height:44px;border-radius:12px;padding:8px 12px;overflow-wrap:anywhere}
+#noticeBell{display:grid;place-items:center;position:relative;width:44px;flex:none;padding:0}
+#noticeBell:hover,#noticePanel button:hover{border-color:var(--acc)}
+#noticeCount{position:absolute;top:-6px;right:-6px;border-radius:14px;min-width:21px;padding:0 4px;line-height:19px;background:var(--acc);border:1px solid var(--bg);color:#161009;font-size:12px;font-weight:800}
+#noticePanel{position:fixed;inset:0;margin:auto;z-index:20;width:min(92vw,440px);max-width:92vw;height:fit-content;max-height:82vh;overflow:auto;overscroll-behavior:contain;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:0 18px 70px #0008;font:16px/1.5 system-ui;overflow-wrap:anywhere}
+#noticePanel:not([open]),#noticePanel [hidden],#noticeCount[hidden]{display:none}
+#noticePanel::backdrop{background:#02060bb8}
+.noticeHead{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#noticeTitle{font-size:21px;margin:0}#noticePanel #noticeClose{font-size:26px;line-height:1;width:44px;flex:none}
+#noticeList article{border-top:1px solid var(--line);padding:14px 0 4px;margin-top:12px}
+#noticeList .fresh:before{content:'';display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--acc);margin-right:8px}
+#noticeList time{font-size:14px;color:#b8c2d0}
+#noticeList p,#noticeError{color:var(--ink);margin:7px 0 10px}
+#noticeList button,#noticeRetry{background:var(--bg);text-align:left}#noticeRead{width:100%;margin-top:14px}#noticeWarn{display:block;margin-bottom:8px}
+header{align-items:center;gap:16px}header #lang{max-width:calc(100% - 60px)}
+#right{min-width:0}#right #lang{min-width:0;max-width:100%}
+@media(max-width:540px){#top{flex-wrap:wrap}#right{flex:1 1 145px}#right #lang{flex:1 1 110px}#right #bat{flex:none}#right #noticeBell{margin-right:4px}#right:has(#bat[style*="flex"]){flex-basis:218px}}
 </style>
 </head>
 <body>
-<header><select id="lang" aria-label="Language"></select></header>
+<header><button id="noticeBell" type="button" aria-haspopup="dialog" aria-controls="noticePanel" aria-expanded="false"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10a7 7 0 0 1 14 0c0 5 2 5 2 7H3c0-2 2-2 2-7ZM10 20a2.3 2.3 0 0 0 4 0M12 2V1"/></svg><span id="noticeCount" aria-live="polite" hidden></span></button><select id="lang" aria-label="Language"></select></header>
 <main>
   <section>
     <h1>WD<b>FOX</b> Dashboard</h1>
@@ -50,8 +67,113 @@ footer a{color:var(--acc)}
   <video src="WDFOX_Nastenka.mp4" autoplay muted loop playsinline></video>
 </main>
 <footer>© WDFOX WebDesign · <a href="https://www.foxprof.club">www.foxprof.club</a></footer>
+<dialog id="noticePanel" aria-labelledby="noticeTitle"><div class="noticeHead"><h2 id="noticeTitle"></h2><button id="noticeClose" type="button" autofocus>×</button></div><div id="noticeList"></div><div id="noticeError" role="status" hidden><span id="noticeWarn"></span><button id="noticeRetry" type="button"></button></div><button id="noticeRead" type="button" hidden></button></dialog>
 <script>
 {
+// WDFOX notice inbox. All actions are local, no server-supplied links or HTML.
+const noticeCenter=(()=>{
+ const words={"sk":["Oznámenia","Označiť všetko ako prečítané","Zavrieť","Nová verzia pre Android","Žiadne oznámenia","Nové oznamy sa nepodarilo načítať.","Skúsiť znova"],"de":["Benachrichtigungen","Alle als gelesen markieren","Schließen","Neue Android-Version","Keine Benachrichtigungen","Neue Meldungen konnten nicht geladen werden.","Erneut versuchen"],"en":["Notifications","Mark all as read","Close","New Android version","No notifications","Could not load new notifications.","Try again"],"hr":["Obavijesti","Označi sve kao pročitano","Zatvori","Nova verzija za Android","Nema obavijesti","Nove obavijesti nije moguće učitati.","Pokušaj ponovno"],"pl":["Powiadomienia","Oznacz wszystkie jako przeczytane","Zamknij","Nowa wersja na Androida","Brak powiadomień","Nie udało się pobrać nowych powiadomień.","Spróbuj ponownie"],"es":["Notificaciones","Marcar todas como leídas","Cerrar","Nueva versión para Android","No hay notificaciones","No se pudieron cargar las notificaciones nuevas.","Reintentar"],"it":["Notifiche","Segna tutte come lette","Chiudi","Nuova versione per Android","Nessuna notifica","Impossibile caricare le nuove notifiche.","Riprova"],"fr":["Notifications","Tout marquer comme lu","Fermer","Nouvelle version Android","Aucune notification","Impossible de charger les nouvelles notifications.","Réessayer"],"sv":["Aviseringar","Markera alla som lästa","Stäng","Ny Android-version","Inga aviseringar","Det gick inte att läsa in nya aviseringar.","Försök igen"],"bg":["Известия","Отбележи всички като прочетени","Затвори","Нова версия за Android","Няма известия","Новите известия не се заредиха.","Опитай пак"],"cs":["Oznámení","Označit vše jako přečtené","Zavřít","Nová verze pro Android","Žádná oznámení","Nová oznámení se nepodařilo načíst.","Zkusit znovu"],"da":["Beskeder","Markér alle som læst","Luk","Ny Android-version","Ingen beskeder","Nye beskeder kunne ikke indlæses.","Prøv igen"],"et":["Teavitused","Märgi kõik loetuks","Sulge","Uus Androidi versioon","Teavitusi pole","Uusi teavitusi ei saanud laadida.","Proovi uuesti"],"el":["Ειδοποιήσεις","Σήμανση όλων ως αναγνωσμένων","Κλείσιμο","Νέα έκδοση για Android","Δεν υπάρχουν ειδοποιήσεις","Δεν ήταν δυνατή η φόρτωση νέων ειδοποιήσεων.","Δοκιμή ξανά"],"ga":["Fógraí","Marcáil gach ceann mar léite","Dún","Leagan nua Android","Gan fógraí","Níorbh fhéidir fógraí nua a lódáil.","Bain triail eile as"],"lv":["Paziņojumi","Atzīmēt visus kā lasītus","Aizvērt","Jauna Android versija","Nav paziņojumu","Neizdevās ielādēt jaunos paziņojumus.","Mēģināt vēlreiz"],"lt":["Pranešimai","Pažymėti visus kaip skaitytus","Uždaryti","Nauja „Android“ versija","Nėra pranešimų","Nepavyko įkelti naujų pranešimų.","Bandyti dar kartą"],"hu":["Értesítések","Összes megjelölése olvasottként","Bezárás","Új Android-verzió","Nincsenek értesítések","Az új értesítések betöltése nem sikerült.","Újra"],"mt":["Notifiki","Immarka kollox bħala moqri","Agħlaq","Verżjoni ġdida għal Android","Ebda notifika","Ma setgħux jitgħabbew notifiki ġodda.","Erġa’ pprova"],"nl":["Meldingen","Alles als gelezen markeren","Sluiten","Nieuwe Android-versie","Geen meldingen","Nieuwe meldingen konden niet worden geladen.","Opnieuw proberen"],"pt":["Notificações","Marcar todas como lidas","Fechar","Nova versão para Android","Sem notificações","Não foi possível carregar as novas notificações.","Tentar novamente"],"ro":["Notificări","Marchează totul ca citit","Închide","Versiune nouă pentru Android","Nu există notificări","Nu s-au putut încărca notificările noi.","Încearcă din nou"],"sl":["Obvestila","Označi vse kot prebrano","Zapri","Nova različica za Android","Ni obvestil","Novih obvestil ni bilo mogoče naložiti.","Poskusi znova"],"fi":["Ilmoitukset","Merkitse kaikki luetuiksi","Sulje","Uusi Android-versio","Ei ilmoituksia","Uusien ilmoitusten lataaminen epäonnistui.","Yritä uudelleen"]};
+ const base='https://peterferenc246-design.github.io/nastenka/';
+ const el=id=>document.getElementById('notice'+id);
+ const bell=el('Bell'), panel=el('Panel'), key='wdfox-notice-read-v1';
+ const native=window.WDFOXApp;
+ const readJSON=(name,fallback)=>{try{return JSON.parse(localStorage.getItem(name))??fallback}catch{return fallback}};
+ const saveJSON=(name,x)=>{try{localStorage.setItem(name,JSON.stringify(x))}catch{}};
+ const getRead=()=>{const a=readJSON(key,[]);return new Set(Array.isArray(a)?a.slice(-150):[])};
+ let seen=getRead(), language='en', pending=false, failed=false,last=0;
+ let notices=readJSON('wdfox-notice-cache',null),release=readJSON('wdfox-release-cache',null);
+ const valid=v=>typeof v==='string'&&/^\d{1,5}(?:\.\d{1,5}){0,3}$/.test(v);
+ function newer(a,b){
+  const x=a.split('.').map(Number),y=b.split('.').map(Number);
+  for(let i=0;i<4;i++){const d=(x[i]||0)-(y[i]||0);if(d)return d>0}
+  return false;
+ }
+ function rows(){
+  const result=[], ids=new Set();
+  let current='';
+  try{if(native)current=String(native.version()).replace(/^v/i,'')}catch{}
+  const ver=release?.versionName;
+  if(valid(ver)&&Number.isSafeInteger(release.versionCode)&&release.versionCode>0&&(!native||(valid(current)&&newer(ver,current)))){
+   result.push({id:'apk-'+release.versionCode,text:words[language][3]+' · '+ver,action:'release'});
+  }
+  if(Array.isArray(notices?.items))for(const item of notices.items.slice(0,30)){
+   if(typeof item?.id!=='string'||!/^[a-z0-9_-]{1,60}$/i.test(item.id)||ids.has(item.id))continue;
+   const body=item.body?.[language]||item.body?.en;
+   if(typeof body!=='string'||!body.trim()||body.length>800)continue;
+   if(item.expires&&!(Date.parse(item.expires)>Date.now()))continue;
+   ids.add(item.id);result.push({id:'msg-'+item.id,text:body,date:item.date,action:item.action==='guide'?'guide':''});
+  }
+  return result;
+ }
+ function mark(items){
+  for(const id of getRead())seen.add(id);
+  for(const row of items)seen.add(row.id);
+  saveJSON(key,Array.from(seen).slice(-150));render();
+ }
+ function close(){if(panel.close)panel.close();else panel.removeAttribute('open');bell.setAttribute('aria-expanded','false');bell.focus()}
+ function render(){
+  const w=words[language], list=rows(), count=list.filter(i=>!seen.has(i.id)).length;
+  el('Count').hidden=!count;el('Count').textContent=count?String(count):'';
+  bell.setAttribute('aria-label',w[0]+(count?' ('+count+')':''));bell.title=w[0];
+  el('Title').textContent=w[0];el('Close').setAttribute('aria-label',w[2]);
+  el('Read').textContent=w[1];el('Read').hidden=!count;
+  el('Error').hidden=!failed;el('Warn').textContent=w[5];el('Retry').textContent=w[6];
+  const box=el('List');box.textContent='';
+  if(!list.length)box.textContent=pending?'…':failed?'':w[4];
+  for(const item of list){
+   const card=document.createElement('article');
+   if(!seen.has(item.id))card.className='fresh';
+   if(typeof item.date==='string'&&/^\d{4}-\d\d-\d\d$/.test(item.date)&&Number.isFinite(Date.parse(item.date))){
+    const time=document.createElement('time');time.dateTime=item.date;time.textContent=new Date(item.date).toLocaleDateString(language,{timeZone:'UTC'});card.appendChild(time)
+   }
+   const p=document.createElement('p');p.textContent=item.text;card.appendChild(p);
+   if(item.action){
+    const button=document.createElement('button');button.type='button';
+    const isRelease=item.action==='release';
+    button.textContent=isRelease&&native?document.getElementById('upd').textContent:document.getElementById(isRelease?'getAndroid':'guideTitle').textContent;
+    button.onclick=()=>{
+     close();mark([item]);
+     if(isRelease){document.getElementById(native?'upd':'guideAPK').click();return}
+     const guide=document.getElementById('update');guide.open=true;guide.scrollIntoView({block:'start'});document.getElementById('guideTitle').focus();
+    };card.appendChild(button)
+   }
+   box.appendChild(card);
+  }
+ }
+ async function refresh(force=false){
+  if(pending||document.hidden||(!force&&Date.now()-last<60000))return;
+  pending=true;last=Date.now();let error=false;
+  async function get(name){
+   const ctrl=typeof AbortController==='function'?new AbortController():null;
+   const timeout=setTimeout(()=>ctrl?.abort(),10000);
+   try{
+    const r=await fetch(base+name,{cache:'no-store',credentials:'omit',signal:ctrl?.signal});
+    if(!r.ok)throw Error();
+    const data=await r.json();
+    if(name==='version.json'){
+     if(!valid(data.versionName)||!Number.isSafeInteger(data.versionCode)||data.versionCode<1||data.url!==base+'WDFOX_Dashboard.apk')throw Error();
+     release=data;saveJSON('wdfox-release-cache',data);
+     if(!native){const link=document.getElementById('guideAPK');link.href=base+'WDFOX_Dashboard.apk?v='+data.versionCode;document.getElementById('apkA').href=link.href;document.getElementById('apkV').textContent='v'+data.versionName;document.getElementById('guideVersion').textContent='v'+data.versionName}
+    }else{
+     if(!Array.isArray(data.items))throw Error();
+     notices=data;saveJSON('wdfox-notice-cache',data)
+    }
+   }catch{error=true}finally{clearTimeout(timeout)}
+  }
+  await Promise.all([get('version.json'),get('notifications.json')]);
+  failed=error;pending=false;render();
+ }
+ bell.onclick=()=>{refresh();render();if(panel.showModal)panel.showModal();else panel.setAttribute('open','');bell.setAttribute('aria-expanded','true')};
+ el('Close').onclick=close;panel.addEventListener('close',()=>bell.setAttribute('aria-expanded','false'));
+ el('Read').onclick=()=>{mark(rows());el('Close').focus()};
+ el('Retry').onclick=()=>refresh(true);
+ window.addEventListener('storage',e=>{if(e.key===key){seen=getRead();render()}});
+ window.addEventListener('online',()=>refresh(true));
+ document.addEventListener('visibilitychange',()=>refresh());
+ setInterval(()=>refresh(),900000);
+ window.addEventListener('DOMContentLoaded',()=>refresh());
+ return code=>{language=words[code]?code:'en';render()}
+})();
 const updateHelp={
  "sk": [
   "Ako aktualizovať aplikáciu",
@@ -657,17 +779,13 @@ function phoneLang(){
 let lang=new URLSearchParams(location.search).get('lang')||get('wdfox-lang'); if(!Object.prototype.hasOwnProperty.call(T,lang))lang=phoneLang();
 $('lang').innerHTML=Object.entries(T).map(([k,v])=>`<option value="${k}">${v.n}</option>`).join('');
 function apply(){
-  const L=T[lang]; document.documentElement.lang=lang; showUpdateGuide(lang); $('lang').value=lang; $('run').parentNode.href='app.html?lang='+lang;
+  const L=T[lang]; document.documentElement.lang=lang; showUpdateGuide(lang); noticeCenter(lang); $('lang').value=lang; $('run').parentNode.href='app.html?lang='+lang;
   $('intro').textContent=L.i; $('dl').textContent=L.dl; $('run').textContent=L.run; $('apk').textContent=L.apk; $('hint').textContent=L.h;
   $('feat').innerHTML=L.f.map(x=>`<li>${x}</li>`).join('');
 }
 $('lang').addEventListener('change',e=>{lang=e.target.value;set('wdfox-lang',lang); if(location.search.includes('lang='))history.replaceState(null,'',location.pathname+'?lang='+lang+location.hash);apply();});
 apply();
-fetch('version.json?t='+Date.now()).then(r=>r.json()).then(j=>{
-  $('apkV').textContent='v'+String(j.versionName).replace(/[^0-9.]/g,'');
-  $('apkA').href='WDFOX_Dashboard.apk?v='+Number(j.versionCode);
-  $('guideAPK').href=$('apkA').href; $('guideVersion').textContent=$('apkV').textContent;
-}).catch(()=>{});
+
 }
 </script>
 </body>
