@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>WDFOX Dashboard</title>
-<meta name="description" content="Handy als Dashboard: Uhr, Wetter nach Standort, Aufgaben, Akkustand, Zeitzone – in 9 Sprachen. Kostenlos von WDFOX WebDesign.">
+<meta name="description" content="Handy als Dashboard: Uhr, Wetter nach Standort, Aufgaben, Akkustand, Zeitzone – in 24 Sprachen. Kostenlos von WDFOX WebDesign.">
 <meta property="og:title" content="WDFOX Dashboard – Handy als Info-Display">
-<meta property="og:description" content="Uhr, Wetter, Aufgaben, Akku – 9 Sprachen. Kostenlos herunterladen.">
+<meta property="og:description" content="Uhr, Wetter, Aufgaben, Akku – 24 Sprachen. Kostenlos herunterladen.">
 <meta property="og:image" content="https://peterferenc246-design.github.io/nastenka/WDFOX_Nastenka.gif">
 <style>
 :root{--bg:#0e1116;--ink:#f2f4f7;--dim:#8a93a3;--acc:#ff7a1a;--card:#171c24;--line:#2a313d}
@@ -29,6 +29,7 @@ ul{padding-left:20px;margin:14px 0 22px}
 video{width:100%;max-width:360px;border-radius:24px;display:block;margin:0 auto;border:8px solid #222}
 footer{text-align:center;color:var(--dim);font-size:14px;padding:0 0 28px}
 footer a{color:var(--acc)}
+#update{margin-top:16px}main:has(#update[open]){align-items:start}header select{max-width:100%}#update{grid-column:1/-1;background:var(--card);border:1px solid var(--line);border-radius:16px;scroll-margin:12px;overflow-wrap:anywhere;font:16px/1.5 system-ui;color:var(--ink)}#update summary{display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer;font-weight:700;list-style:none}#update summary::-webkit-details-marker{display:none}#update summary:after{content:'+';color:var(--acc);margin-left:auto;font-size:22px}#update[open]>summary:after,#update details[open]>summary:after{content:'−'}#update>summary:before{content:'↻';color:var(--acc);font-size:24px}#update .steps{max-width:680px;margin:auto;padding:0 16px 16px}#update p{font-size:16px;color:var(--ink);margin:0 0 14px}#update .keep{border-left:3px solid var(--acc);padding:8px 12px;background:var(--bg)}#update ol{padding:0;margin:0;list-style:none;counter-reset:step}#update li{display:block;position:relative;padding:0 0 16px 36px;counter-increment:step;line-height:1.55}#update li:before{content:counter(step);position:absolute;left:0;top:0;width:25px;height:25px;border-radius:50%;text-align:center;background:var(--acc);color:#111;font-weight:800}#update a{display:inline-block;margin-top:10px;padding:11px 14px;border-radius:10px;background:#3ddc84;color:#082719;text-decoration:none;font-weight:700}#update details{border-top:1px solid var(--line)}#update details summary{padding:12px 0;color:var(--acc)}body.typing #update{display:none}
 </style>
 </head>
 <body>
@@ -39,10 +40,11 @@ footer a{color:var(--acc)}
     <p id="intro">Mach dein Handy zum Info-Display für Küche, Flur oder Büro.</p>
     <ul id="feat"></ul>
     <div class="btns">
-      <a class="dl" href="Nastenka_WDFOX.html" download>⬇ <span id="dl">Herunterladen</span></a>
+      <a class="dl" href="Nastenka_WDFOX.html" download>⬇ <span id="dl">Herunterladen</span> · HTML</a>
       <a class="run" href="app.html">▶ <span id="run">Online starten</span></a>
       <a class="apk" id="apkA" href="WDFOX_Dashboard.apk" download>🤖 <span id="apk">Android-App</span> <span id="apkV"></span></a>
     </div>
+    <details id="update"><summary id="guideTitle"></summary><div class="steps"><p class="keep" id="keepData"></p><ol><li id="viaApp"></li><li><span id="viaWeb"></span><br><a id="guideAPK" download href="https://peterferenc246-design.github.io/nastenka/WDFOX_Dashboard.apk"><span id="getAndroid"></span> <span id="guideVersion"></span></a></li><li id="confirmApp"></li></ol><details><summary id="blocked"></summary><p id="permission"></p></details></div></details>
     <p class="hint" id="hint"></p>
   </section>
   <video src="WDFOX_Nastenka.mp4" autoplay muted loop playsinline></video>
@@ -50,16 +52,599 @@ footer a{color:var(--acc)}
 <footer>© WDFOX WebDesign · <a href="https://www.foxprof.club">www.foxprof.club</a></footer>
 <script>
 {
+const updateHelp={
+ "sk": [
+  "Ako aktualizovať aplikáciu",
+  "Aplikáciu neodinštalujte ani nemažte jej údaje. Počkajte, kým dobehnú časovače.",
+  "V telefóne otvorte aplikáciu WDFOX Dashboard. Dole ťuknite na „⟳ Aktualizovať“. Ak máte najnovšiu verziu, nič viac netreba.",
+  "Ak aktualizácia nefunguje alebo ste v prehliadači, stiahnite si súbor nižšie. V priečinku Stiahnuté otvorte WDFOX_Dashboard.apk.",
+  "Android sa opýta, či chcete aktualizovať WDFOX Dashboard. Zvoľte „Aktualizovať“. Potom otvorte aplikáciu a skontrolujte číslo verzie a svoje úlohy.",
+  "Stiahnuť pre Android",
+  "Čo ak Android inštaláciu zablokuje?",
+  "Len pri súbore z tejto stránky povoľte pre použitú aplikáciu „Povoliť z tohto zdroja“. Vráťte sa, skúste to znova a povolenie potom vypnite. Ak telefón žiada odinštalovanie alebo hlási konflikt, zrušte inštaláciu."
+ ],
+ "de": [
+  "So aktualisieren Sie die App",
+  "Deinstallieren Sie die App nicht und löschen Sie keine Daten. Warten Sie, bis die Timer abgelaufen sind.",
+  "Öffnen Sie WDFOX Dashboard auf Ihrem Handy und tippen Sie unten auf „⟳ Aktualisieren“. Ist die App aktuell, sind Sie fertig.",
+  "Falls das nicht klappt oder Sie im Browser sind, laden Sie die Datei unten herunter. Öffnen Sie WDFOX_Dashboard.apk unter „Downloads“.",
+  "Bestätigen Sie für WDFOX Dashboard „Aktualisieren“. Öffnen Sie danach die App und prüfen Sie die Version und Ihre Aufgaben.",
+  "Für Android herunterladen",
+  "Android blockiert die Installation?",
+  "Erlauben Sie „Aus dieser Quelle zulassen“ nur für die verwendete App und diese Datei. Gehen Sie zurück, versuchen Sie es erneut und schalten Sie die Berechtigung danach aus. Bei einem Konflikt oder einer Aufforderung zur Deinstallation brechen Sie ab."
+ ],
+ "en": [
+  "How to update the app",
+  "Keep the app installed and leave its data intact. Wait for any timers to finish.",
+  "Open WDFOX Dashboard on your phone. Tap “⟳ Update” at the bottom. If you have the latest version, you’re done.",
+  "If that fails or you’re in a browser, download the file below. Open WDFOX_Dashboard.apk in Downloads.",
+  "Choose “Update” for WDFOX Dashboard. Reopen the app and check the version and your tasks.",
+  "Download for Android",
+  "Android blocked the installation?",
+  "Only for this download, turn on “Allow from this source” for the app opening the file. Go back, retry and turn the permission off afterwards. Cancel if Android reports a conflict or asks you to uninstall."
+ ],
+ "hr": [
+  "Kako ažurirati aplikaciju",
+  "Nemojte deinstalirati aplikaciju ni brisati podatke. Pričekajte kraj odbrojavanja.",
+  "Na telefonu otvorite WDFOX Dashboard i pri dnu dodirnite „⟳ Ažuriraj”. Ako imate najnoviju verziju, gotovi ste.",
+  "Ako to ne uspije ili ste u pregledniku, preuzmite datoteku ispod. Otvorite WDFOX_Dashboard.apk u mapi Preuzimanja.",
+  "Za WDFOX Dashboard odaberite „Ažuriraj”. Zatim otvorite aplikaciju i provjerite verziju i zadatke.",
+  "Preuzmi za Android",
+  "Android blokira instalaciju?",
+  "Samo za ovu datoteku dopustite instalaciju iz ovog izvora. Vratite se, pokušajte ponovno i zatim ukinite dopuštenje. Ako se pojavi sukob ili zahtjev za deinstalaciju, odustanite."
+ ],
+ "pl": [
+  "Jak zaktualizować aplikację",
+  "Nie odinstalowuj aplikacji ani nie usuwaj danych. Poczekaj na zakończenie odliczania.",
+  "Otwórz WDFOX Dashboard na telefonie. Na dole dotknij „⟳ Aktualizuj”. Jeśli masz najnowszą wersję, to wszystko.",
+  "Jeśli to nie działa lub korzystasz z przeglądarki, pobierz plik poniżej. Otwórz WDFOX_Dashboard.apk w folderze Pobrane.",
+  "Wybierz „Aktualizuj” dla WDFOX Dashboard. Otwórz aplikację i sprawdź wersję oraz zadania.",
+  "Pobierz na Androida",
+  "Android blokuje instalację?",
+  "Tylko dla tego pliku zezwól na instalowanie z tego źródła. Wróć, spróbuj ponownie, a potem cofnij zgodę. W razie konfliktu lub prośby o odinstalowanie anuluj instalację."
+ ],
+ "es": [
+  "Cómo actualizar la aplicación",
+  "No desinstales la aplicación ni borres sus datos. Espera a que terminen los temporizadores.",
+  "Abre WDFOX Dashboard en el móvil y toca «⟳ Actualizar» abajo. Si ya tienes la última versión, has terminado.",
+  "Si no funciona o estás en el navegador, descarga el archivo de abajo. Abre WDFOX_Dashboard.apk en Descargas.",
+  "Pulsa «Actualizar» para WDFOX Dashboard. Abre la aplicación y comprueba la versión y tus tareas.",
+  "Descargar para Android",
+  "¿Android bloquea la instalación?",
+  "Permite instalar desde esta fuente solo para este archivo. Vuelve atrás, inténtalo de nuevo y retira el permiso después. Cancela si aparece un conflicto o se pide desinstalar."
+ ],
+ "it": [
+  "Come aggiornare l’app",
+  "Non disinstallare l’app e non cancellarne i dati. Attendi la fine dei timer.",
+  "Apri WDFOX Dashboard sul telefono e tocca «⟳ Aggiorna» in basso. Se hai già l’ultima versione, hai finito.",
+  "Se non funziona o usi il browser, scarica il file qui sotto. Apri WDFOX_Dashboard.apk nella cartella Download.",
+  "Scegli «Aggiorna» per WDFOX Dashboard. Riapri l’app e controlla la versione e le attività.",
+  "Scarica per Android",
+  "Android blocca l’installazione?",
+  "Consenti l’installazione da questa fonte solo per questo file. Torna indietro, riprova e poi revoca il permesso. Annulla in caso di conflitto o richiesta di disinstallazione."
+ ],
+ "fr": [
+  "Comment mettre à jour l’application",
+  "Ne désinstallez pas l’application et ne supprimez pas ses données. Attendez la fin des minuteurs.",
+  "Ouvrez WDFOX Dashboard sur votre téléphone et touchez « ⟳ Mettre à jour » en bas. Si vous avez la dernière version, c’est terminé.",
+  "En cas d’échec ou si vous utilisez un navigateur, téléchargez le fichier ci-dessous. Ouvrez WDFOX_Dashboard.apk dans Téléchargements.",
+  "Choisissez « Mettre à jour » pour WDFOX Dashboard. Rouvrez l’application et vérifiez la version et vos tâches.",
+  "Télécharger pour Android",
+  "Android bloque l’installation ?",
+  "Autorisez cette source uniquement pour ce fichier. Revenez en arrière, réessayez, puis retirez l’autorisation. En cas de conflit ou de demande de désinstallation, annulez."
+ ],
+ "sv": [
+  "Så uppdaterar du appen",
+  "Avinstallera inte appen och radera inte dess data. Vänta tills alla timers är klara.",
+  "Öppna WDFOX Dashboard på mobilen. Tryck på ”⟳ Uppdatera” längst ned. Har du redan den senaste versionen är du klar.",
+  "Om det inte fungerar eller om du använder webbläsaren kan du hämta filen nedan. Öppna WDFOX_Dashboard.apk i Hämtade filer.",
+  "Välj ”Uppdatera” för WDFOX Dashboard. Öppna appen igen och kontrollera versionen och dina uppgifter.",
+  "Hämta för Android",
+  "Blockerar Android installationen?",
+  "Tillåt bara den här källan för den här filen. Gå tillbaka, försök igen och ta sedan bort behörigheten. Avbryt vid konflikt eller om du uppmanas att avinstallera."
+ ],
+ "bg": [
+  "Как да обновите приложението",
+  "Не деинсталирайте приложението и не изтривайте данните. Изчакайте таймерите да приключат.",
+  "Отворете WDFOX Dashboard на телефона и натиснете „⟳ Обнови“ долу. Ако имате последната версия, сте готови.",
+  "При проблем или в браузър изтеглете файла по-долу. Отворете WDFOX_Dashboard.apk в „Изтегляния“.",
+  "Изберете „Обнови“ за WDFOX Dashboard. Отворете приложението и проверете версията и задачите си.",
+  "Изтегляне за Android",
+  "Android блокира инсталирането?",
+  "Разрешете този източник само за този файл. Върнете се, опитайте пак и отменете разрешението. При конфликт или искане за деинсталиране спрете."
+ ],
+ "cs": [
+  "Jak aktualizovat aplikaci",
+  "Aplikaci neodinstalovávejte ani nemažte její data. Počkejte na doběhnutí časovačů.",
+  "V telefonu otevřete WDFOX Dashboard a dole klepněte na „⟳ Aktualizovat“. Pokud máte nejnovější verzi, máte hotovo.",
+  "Pokud to nefunguje nebo jste v prohlížeči, stáhněte soubor níže. Ve stažených souborech otevřete WDFOX_Dashboard.apk.",
+  "U WDFOX Dashboard zvolte „Aktualizovat“. Aplikaci znovu otevřete a zkontrolujte verzi a úkoly.",
+  "Stáhnout pro Android",
+  "Android blokuje instalaci?",
+  "Jen pro tento soubor povolte instalaci z tohoto zdroje. Vraťte se, zkuste to znovu a oprávnění odeberte. Při konfliktu nebo výzvě k odinstalaci instalaci zrušte."
+ ],
+ "da": [
+  "Sådan opdaterer du appen",
+  "Afinstaller ikke appen, og slet ikke dens data. Vent, til nedtællingerne er færdige.",
+  "Åbn WDFOX Dashboard på telefonen. Tryk på ”⟳ Opdater” nederst. Har du den nyeste version, er du færdig.",
+  "Hvis det ikke virker, eller du bruger en browser, så hent filen nedenfor. Åbn WDFOX_Dashboard.apk i Downloads.",
+  "Vælg ”Opdater” for WDFOX Dashboard. Åbn appen igen, og tjek versionen og dine opgaver.",
+  "Hent til Android",
+  "Blokerer Android installationen?",
+  "Tillad kun denne kilde for denne fil. Gå tilbage, prøv igen, og fjern tilladelsen bagefter. Annuller ved konflikt eller krav om afinstallation."
+ ],
+ "et": [
+  "Kuidas rakendust uuendada",
+  "Ärge eemaldage rakendust ega kustutage andmeid. Oodake taimerite lõpuni.",
+  "Avage telefonis WDFOX Dashboard ja puudutage all nuppu „⟳ Uuenda“. Kui teil on uusim versioon, on kõik valmis.",
+  "Kui see ei tööta või kasutate brauserit, laadige alla allolev fail. Avage allalaaditud failide kaustas WDFOX_Dashboard.apk.",
+  "Valige WDFOX Dashboardi jaoks „Uuenda“. Avage rakendus uuesti ning kontrollige versiooni ja ülesandeid.",
+  "Laadi alla Androidile",
+  "Android blokeerib installimise?",
+  "Lubage see allikas vaid selle faili jaoks. Minge tagasi, proovige uuesti ja tühistage luba. Konflikti või eemaldamisnõude korral katkestage installimine."
+ ],
+ "el": [
+  "Πώς να ενημερώσετε την εφαρμογή",
+  "Μην απεγκαταστήσετε την εφαρμογή και μη διαγράψετε τα δεδομένα. Περιμένετε να λήξουν τα χρονόμετρα.",
+  "Ανοίξτε το WDFOX Dashboard στο κινητό και πατήστε «⟳ Ενημέρωση» κάτω. Αν έχετε την τελευταία έκδοση, τελειώσατε.",
+  "Αν δεν λειτουργεί ή είστε σε πρόγραμμα περιήγησης, κατεβάστε το παρακάτω αρχείο. Ανοίξτε το WDFOX_Dashboard.apk στις Λήψεις.",
+  "Επιλέξτε «Ενημέρωση» για το WDFOX Dashboard. Ανοίξτε ξανά την εφαρμογή και ελέγξτε την έκδοση και τις εργασίες σας.",
+  "Λήψη για Android",
+  "Το Android εμποδίζει την εγκατάσταση;",
+  "Επιτρέψτε την πηγή μόνο για αυτό το αρχείο. Επιστρέψτε, δοκιμάστε ξανά και ανακαλέστε την άδεια. Ακυρώστε αν υπάρχει διένεξη ή ζητηθεί απεγκατάσταση."
+ ],
+ "ga": [
+  "Conas an aip a nuashonrú",
+  "Ná díshuiteáil an aip agus ná scrios a sonraí. Fan go mbeidh na hamadóirí críochnaithe.",
+  "Oscail WDFOX Dashboard ar an bhfón agus tapáil “⟳ Nuashonraigh” ag an mbun. Má tá an leagan is déanaí agat, tá tú réidh.",
+  "Mura n-oibríonn sé sin nó má tá brabhsálaí in úsáid agat, íoslódáil an comhad thíos. Oscail WDFOX_Dashboard.apk in Íoslódálacha.",
+  "Roghnaigh “Nuashonraigh” do WDFOX Dashboard. Oscail an aip arís agus seiceáil an leagan agus do thascanna.",
+  "Íoslódáil do Android",
+  "An bhfuil Android ag cur bac ar an tsuiteáil?",
+  "Ceadaigh an fhoinse seo don chomhad seo amháin. Téigh ar ais, bain triail eile as agus bain an cead ansin. Cealaigh má tá coimhlint ann nó má iarrtar díshuiteáil."
+ ],
+ "lv": [
+  "Kā atjaunināt lietotni",
+  "Neatinstalējiet lietotni un nedzēsiet tās datus. Sagaidiet taimeru beigas.",
+  "Tālrunī atveriet WDFOX Dashboard un apakšā pieskarieties „⟳ Atjaunināt”. Ja jums ir jaunākā versija, viss ir gatavs.",
+  "Ja tas neizdodas vai lietojat pārlūku, lejupielādējiet failu zemāk. Mapē Lejupielādes atveriet WDFOX_Dashboard.apk.",
+  "Izvēlieties „Atjaunināt” lietotnei WDFOX Dashboard. Atveriet to vēlreiz un pārbaudiet versiju un uzdevumus.",
+  "Lejupielādēt Android ierīcei",
+  "Android bloķē instalēšanu?",
+  "Atļaujiet šo avotu tikai šim failam. Atgriezieties, mēģiniet vēlreiz un pēc tam atsauciet atļauju. Konflikta vai atinstalēšanas pieprasījuma gadījumā atceliet instalēšanu."
+ ],
+ "lt": [
+  "Kaip atnaujinti programėlę",
+  "Nepašalinkite programėlės ir neištrinkite duomenų. Palaukite, kol baigsis laikmačių laikas.",
+  "Telefone atidarykite WDFOX Dashboard ir apačioje palieskite „⟳ Atnaujinti“. Jei turite naujausią versiją, viskas atlikta.",
+  "Jei nepavyksta arba naudojate naršyklę, atsisiųskite toliau pateiktą failą. Atsisiuntimų aplanke atidarykite WDFOX_Dashboard.apk.",
+  "Pasirinkite „Atnaujinti“ programėlei WDFOX Dashboard. Atidarykite ją iš naujo ir patikrinkite versiją bei užduotis.",
+  "Atsisiųsti „Android“ įrenginiui",
+  "„Android“ blokuoja diegimą?",
+  "Leiskite šį šaltinį tik šiam failui. Grįžkite, bandykite dar kartą ir atšaukite leidimą. Jei kyla konfliktas ar prašoma pašalinti programėlę, atšaukite diegimą."
+ ],
+ "hu": [
+  "Az alkalmazás frissítése",
+  "Ne távolítsa el az alkalmazást, és ne törölje az adatait. Várja meg az időzítők lejártát.",
+  "Nyissa meg telefonján a WDFOX Dashboard alkalmazást, és alul koppintson a „⟳ Frissítés” gombra. Ha a legújabb verziót használja, nincs más teendő.",
+  "Ha ez nem sikerül, vagy böngészőt használ, töltse le az alábbi fájlt. Nyissa meg a WDFOX_Dashboard.apk fájlt a Letöltések mappából.",
+  "Válassza a WDFOX Dashboard frissítését. Nyissa meg újra, és ellenőrizze a verziót és a feladatokat.",
+  "Letöltés Androidra",
+  "Az Android letiltja a telepítést?",
+  "Csak ehhez a fájlhoz engedélyezze ezt a forrást. Lépjen vissza, próbálja újra, majd vonja vissza az engedélyt. Ütközés vagy eltávolítási kérés esetén szakítsa meg a telepítést."
+ ],
+ "mt": [
+  "Kif taġġorna l-app",
+  "Tneħħix l-app u tħassarx id-data tagħha. Stenna sakemm jispiċċaw it-tajmers.",
+  "Iftaħ WDFOX Dashboard fuq il-mowbajl u agħfas “⟳ Aġġorna” isfel. Jekk għandek l-aħħar verżjoni, lest.",
+  "Jekk dan ma jaħdimx jew qed tuża browser, niżżel il-fajl hawn taħt. Iftaħ WDFOX_Dashboard.apk fil-folder Downloads.",
+  "Agħżel “Aġġorna” għal WDFOX Dashboard. Erġa’ iftaħ l-app u ċċekkja l-verżjoni u l-kompiti.",
+  "Niżżel għal Android",
+  "Android qed jimblokka l-installazzjoni?",
+  "Ħalli dan is-sors biss għal dan il-fajl. Mur lura, erġa’ pprova u mbagħad neħħi l-permess. Ikkanċella jekk ikun hemm kunflitt jew jekk tintalab tneħħi l-app."
+ ],
+ "nl": [
+  "Zo werk je de app bij",
+  "Verwijder de app en de gegevens niet. Wacht tot de timers zijn afgelopen.",
+  "Open WDFOX Dashboard op je telefoon en tik onderaan op ‘⟳ Bijwerken’. Heb je de nieuwste versie, dan ben je klaar.",
+  "Lukt dat niet of gebruik je een browser? Download het bestand hieronder. Open WDFOX_Dashboard.apk in Downloads.",
+  "Kies ‘Bijwerken’ voor WDFOX Dashboard. Open de app opnieuw en controleer de versie en je taken.",
+  "Downloaden voor Android",
+  "Blokkeert Android de installatie?",
+  "Sta deze bron alleen voor dit bestand toe. Ga terug, probeer het opnieuw en trek de toestemming daarna in. Annuleer bij een conflict of als je de app moet verwijderen."
+ ],
+ "pt": [
+  "Como atualizar a aplicação",
+  "Não desinstale a aplicação nem apague os dados. Aguarde o fim dos temporizadores.",
+  "Abra o WDFOX Dashboard no telemóvel e toque em «⟳ Atualizar» em baixo. Se já tiver a versão mais recente, terminou.",
+  "Se não funcionar ou estiver no navegador, descarregue o ficheiro abaixo. Abra WDFOX_Dashboard.apk nas Transferências.",
+  "Escolha «Atualizar» para o WDFOX Dashboard. Volte a abrir a aplicação e confirme a versão e as tarefas.",
+  "Descarregar para Android",
+  "O Android bloqueia a instalação?",
+  "Permita esta origem apenas para este ficheiro. Volte atrás, tente novamente e depois retire a permissão. Cancele se houver conflito ou um pedido de desinstalação."
+ ],
+ "ro": [
+  "Cum actualizezi aplicația",
+  "Nu dezinstala aplicația și nu șterge datele. Așteaptă să se termine temporizatoarele.",
+  "Deschide WDFOX Dashboard pe telefon și apasă „⟳ Actualizează” în partea de jos. Dacă ai ultima versiune, ai terminat.",
+  "Dacă nu merge sau folosești browserul, descarcă fișierul de mai jos. Deschide WDFOX_Dashboard.apk din Descărcări.",
+  "Alege „Actualizează” pentru WDFOX Dashboard. Redeschide aplicația și verifică versiunea și sarcinile.",
+  "Descarcă pentru Android",
+  "Android blochează instalarea?",
+  "Permite această sursă numai pentru acest fișier. Revino, încearcă din nou și apoi retrage permisiunea. Anulează dacă apare un conflict sau ți se cere dezinstalarea."
+ ],
+ "sl": [
+  "Kako posodobiti aplikacijo",
+  "Ne odstranite aplikacije in ne izbrišite podatkov. Počakajte, da se časovniki iztečejo.",
+  "V telefonu odprite WDFOX Dashboard in spodaj tapnite »⟳ Posodobi«. Če že imate najnovejšo različico, ste končali.",
+  "Če ne deluje ali uporabljate brskalnik, prenesite spodnjo datoteko. Med prenosi odprite WDFOX_Dashboard.apk.",
+  "Za WDFOX Dashboard izberite »Posodobi«. Znova odprite aplikacijo ter preverite različico in opravila.",
+  "Prenos za Android",
+  "Android blokira namestitev?",
+  "Ta vir dovolite samo za to datoteko. Vrnite se, poskusite znova in nato prekličite dovoljenje. Če pride do spora ali zahteve za odstranitev, prekličite namestitev."
+ ],
+ "fi": [
+  "Näin päivität sovelluksen",
+  "Älä poista sovellusta tai sen tietoja. Odota, että ajastimet päättyvät.",
+  "Avaa WDFOX Dashboard puhelimessa ja napauta alareunasta ”⟳ Päivitä”. Jos versio on uusin, olet valmis.",
+  "Jos päivitys ei onnistu tai käytät selainta, lataa alla oleva tiedosto. Avaa WDFOX_Dashboard.apk Lataukset-kansiosta.",
+  "Valitse WDFOX Dashboardille ”Päivitä”. Avaa sovellus uudelleen ja tarkista versio ja tehtävät.",
+  "Lataa Androidille",
+  "Estääkö Android asennuksen?",
+  "Salli tämä lähde vain tätä tiedostoa varten. Palaa takaisin, yritä uudelleen ja poista sitten lupa. Peruuta, jos ilmenee ristiriita tai sovellus pyydetään poistamaan."
+ ]
+};
+function showUpdateGuide(code){
+ const copy=updateHelp[code]||updateHelp.en;
+ ['guideTitle','keepData','viaApp','viaWeb','confirmApp','getAndroid','blocked','permission'].forEach((id,i)=>document.getElementById(id).textContent=copy[i]);
+}
+function openGuide(){
+ if(location.hash==='#update'){
+  const box=document.getElementById('update');
+  box.open=true;
+  requestAnimationFrame(()=>box.scrollIntoView({block:'start'}));
+ }
+}
+window.addEventListener('hashchange',openGuide);
+window.addEventListener('DOMContentLoaded',openGuide);
+
 const T={
- de:{n:'🇩🇪 Deutsch',i:'Mach dein Handy zum Info-Display für Küche, Flur oder Büro.',f:['Große Uhr, Datum und Zeitzone (automatisch oder wählbar)','Wetter nach Standort des Handys','Eigene Aufgabenliste – bleibt nur auf deinem Gerät','Akkustand, Vollbild, 9 Sprachen'],dl:'Herunterladen',run:'Online starten',apk:'Android-App',h:'Android 5.0 oder neuer. Beim Installieren „Unbekannte Apps installieren“ erlauben. Als Bildschirmschoner: Einstellungen → Anzeige → Bildschirmschoner → WDFOX Dashboard. Update: Button antippen, Datei öffnen, „Aktualisieren“ wählen – Aufgaben bleiben erhalten.'},
- en:{n:'🇬🇧 English',i:'Turn your phone into an info display for the kitchen, hallway or office.',f:['Big clock, date and time zone (automatic or selectable)','Weather for your phone’s location','Your own task list – stays on your device only','Battery level, fullscreen, 9 languages'],dl:'Download',run:'Start online',apk:'Android app',h:'Android 5.0 or newer. Allow “Install unknown apps” when asked. As screen saver: Settings → Display → Screen saver → WDFOX Dashboard. Update: tap the button, open the file, choose “Update” – your tasks are kept.'},
- sk:{n:'🇸🇰 Slovenčina',i:'Urob si z mobilu informačný displej do kuchyne, chodby alebo kancelárie.',f:['Veľké hodiny, dátum a časové pásmo (automaticky alebo podľa výberu)','Počasie podľa polohy mobilu','Vlastný zoznam úloh – zostáva len v tvojom zariadení','Stav batérie, celá obrazovka, 9 jazykov'],dl:'Stiahnuť',run:'Spustiť online',apk:'Android aplikácia',h:'Android 5.0 alebo novší. Pri inštalácii povoľ „Inštalovať neznáme aplikácie“. Ako šetrič obrazovky: Nastavenia → Displej → Šetrič obrazovky → WDFOX Dashboard. Aktualizácia: ťukni na tlačidlo, otvor súbor a zvoľ „Aktualizovať“ – úlohy zostanú.'},
- hr:{n:'🇭🇷 Hrvatski',i:'Pretvori svoj mobitel u info zaslon za kuhinju, hodnik ili ured.',f:['Veliki sat, datum i vremenska zona (automatski ili po izboru)','Vrijeme prema lokaciji mobitela','Vlastiti popis zadataka – ostaje samo na tvom uređaju','Stanje baterije, cijeli zaslon, 9 jezika'],dl:'Preuzmi',run:'Pokreni online',apk:'Android aplikacija',h:'Android 5.0 ili noviji. Pri instalaciji dopusti „Instaliraj nepoznate aplikacije“. Kao čuvar zaslona: Postavke → Zaslon → Čuvar zaslona → WDFOX Dashboard. Ažuriranje: dodirni gumb, otvori datoteku i odaberi „Ažuriraj“ – zadaci ostaju.'},
- pl:{n:'🇵🇱 Polski',i:'Zamień telefon w wyświetlacz informacyjny do kuchni, przedpokoju lub biura.',f:['Duży zegar, data i strefa czasowa (automatycznie lub do wyboru)','Pogoda według lokalizacji telefonu','Własna lista zadań – zostaje tylko na twoim urządzeniu','Stan baterii, pełny ekran, 9 języków'],dl:'Pobierz',run:'Uruchom online',apk:'Aplikacja Android',h:'Android 5.0 lub nowszy. Przy instalacji zezwól na „Instalowanie nieznanych aplikacji“. Jako wygaszacz: Ustawienia → Wyświetlacz → Wygaszacz ekranu → WDFOX Dashboard. Aktualizacja: dotknij przycisku, otwórz plik i wybierz „Aktualizuj“ – zadania zostają.'},
- es:{n:'🇪🇸 Español',i:'Convierte tu móvil en una pantalla informativa para la cocina, el pasillo o la oficina.',f:['Reloj grande, fecha y zona horaria (automática o a elegir)','El tiempo según la ubicación del móvil','Tu propia lista de tareas – solo en tu dispositivo','Nivel de batería, pantalla completa, 9 idiomas'],dl:'Descargar',run:'Abrir online',apk:'App para Android',h:'Android 5.0 o posterior. Permite «Instalar apps desconocidas» al instalar. Como salvapantallas: Ajustes → Pantalla → Salvapantallas → WDFOX Dashboard. Actualizar: toca el botón, abre el archivo y elige «Actualizar»; tus tareas se conservan.'},
- it:{n:'🇮🇹 Italiano',i:'Trasforma il tuo telefono in un display informativo per cucina, ingresso o ufficio.',f:['Orologio grande, data e fuso orario (automatico o a scelta)','Meteo in base alla posizione del telefono','La tua lista di attività – resta solo sul tuo dispositivo','Livello batteria, schermo intero, 9 lingue'],dl:'Scarica',run:'Avvia online',apk:'App Android',h:'Android 5.0 o successivo. Consenti «Installa app sconosciute» durante l’installazione. Come salvaschermo: Impostazioni → Schermo → Salvaschermo → WDFOX Dashboard. Aggiornamento: tocca il pulsante, apri il file e scegli «Aggiorna» – le attività restano.'},
- fr:{n:'🇫🇷 Français',i:'Transforme ton téléphone en écran d’information pour la cuisine, l’entrée ou le bureau.',f:['Grande horloge, date et fuseau horaire (automatique ou au choix)','Météo selon la position du téléphone','Ta propre liste de tâches – reste uniquement sur ton appareil','Niveau de batterie, plein écran, 9 langues'],dl:'Télécharger',run:'Lancer en ligne',apk:'Application Android',h:'Android 5.0 ou plus récent. Autorise « Installer des applis inconnues » lors de l’installation. Comme économiseur d’écran : Paramètres → Affichage → Économiseur d’écran → WDFOX Dashboard. Mise à jour : touche le bouton, ouvre le fichier et choisis « Mettre à jour » – tes tâches sont conservées.'},
- sv:{n:'🇸🇪 Svenska',i:'Gör din mobil till en infoskärm för köket, hallen eller kontoret.',f:['Stor klocka, datum och tidszon (automatisk eller valbar)','Väder efter mobilens plats','Egen uppgiftslista – stannar bara på din enhet','Batterinivå, helskärm, 9 språk'],dl:'Ladda ner',run:'Starta online',apk:'Android-app',h:'Android 5.0 eller senare. Tillåt ”Installera okända appar” vid installation. Som skärmsläckare: Inställningar → Skärm → Skärmsläckare → WDFOX Dashboard. Uppdatering: tryck på knappen, öppna filen och välj ”Uppdatera” – uppgifterna finns kvar.'}
+ "de": {
+  "n": "🇩🇪 Deutsch",
+  "i": "Mach dein Handy zum Info-Display für Küche, Flur oder Büro.",
+  "f": [
+   "Große Uhr, Datum und Zeitzone (automatisch oder wählbar)",
+   "Wetter nach Standort des Handys",
+   "Eigene Aufgabenliste – bleibt nur auf deinem Gerät",
+   "Akkustand, Vollbild, 24 Sprachen"
+  ],
+  "dl": "Herunterladen",
+  "run": "Online starten",
+  "apk": "Android-App",
+  "h": "Als Bildschirmschoner: Einstellungen → Anzeige → Bildschirmschoner → WDFOX Dashboard."
+ },
+ "en": {
+  "n": "🇬🇧 English",
+  "i": "Turn your phone into an info display for the kitchen, hallway or office.",
+  "f": [
+   "Big clock, date and time zone (automatic or selectable)",
+   "Weather for your phone’s location",
+   "Your own task list – stays on your device only",
+   "Battery level, fullscreen, 24 languages"
+  ],
+  "dl": "Download",
+  "run": "Start online",
+  "apk": "Android app",
+  "h": "As screen saver: Settings → Display → Screen saver → WDFOX Dashboard."
+ },
+ "sk": {
+  "n": "🇸🇰 Slovenčina",
+  "i": "Urob si z mobilu informačný displej do kuchyne, chodby alebo kancelárie.",
+  "f": [
+   "Veľké hodiny, dátum a časové pásmo (automaticky alebo podľa výberu)",
+   "Počasie podľa polohy mobilu",
+   "Vlastný zoznam úloh – zostáva len v tvojom zariadení",
+   "Stav batérie, celá obrazovka, 24 jazykov"
+  ],
+  "dl": "Stiahnuť",
+  "run": "Spustiť online",
+  "apk": "Android aplikácia",
+  "h": "Ako šetrič obrazovky: Nastavenia → Displej → Šetrič obrazovky → WDFOX Dashboard."
+ },
+ "hr": {
+  "n": "🇭🇷 Hrvatski",
+  "i": "Pretvori svoj mobitel u info zaslon za kuhinju, hodnik ili ured.",
+  "f": [
+   "Veliki sat, datum i vremenska zona (automatski ili po izboru)",
+   "Vrijeme prema lokaciji mobitela",
+   "Vlastiti popis zadataka – ostaje samo na tvom uređaju",
+   "Stanje baterije, cijeli zaslon, 24 jezika"
+  ],
+  "dl": "Preuzmi",
+  "run": "Pokreni online",
+  "apk": "Android aplikacija",
+  "h": "Kao čuvar zaslona: Postavke → Zaslon → Čuvar zaslona → WDFOX Dashboard."
+ },
+ "pl": {
+  "n": "🇵🇱 Polski",
+  "i": "Zamień telefon w wyświetlacz informacyjny do kuchni, przedpokoju lub biura.",
+  "f": [
+   "Duży zegar, data i strefa czasowa (automatycznie lub do wyboru)",
+   "Pogoda według lokalizacji telefonu",
+   "Własna lista zadań – zostaje tylko na twoim urządzeniu",
+   "Stan baterii, pełny ekran, 24 języki"
+  ],
+  "dl": "Pobierz",
+  "run": "Uruchom online",
+  "apk": "Aplikacja Android",
+  "h": "Jako wygaszacz: Ustawienia → Wyświetlacz → Wygaszacz ekranu → WDFOX Dashboard."
+ },
+ "es": {
+  "n": "🇪🇸 Español",
+  "i": "Convierte tu móvil en una pantalla informativa para la cocina, el pasillo o la oficina.",
+  "f": [
+   "Reloj grande, fecha y zona horaria (automática o a elegir)",
+   "El tiempo según la ubicación del móvil",
+   "Tu propia lista de tareas – solo en tu dispositivo",
+   "Nivel de batería, pantalla completa, 24 idiomas"
+  ],
+  "dl": "Descargar",
+  "run": "Abrir online",
+  "apk": "App para Android",
+  "h": "Como salvapantallas: Ajustes → Pantalla → Salvapantallas → WDFOX Dashboard."
+ },
+ "it": {
+  "n": "🇮🇹 Italiano",
+  "i": "Trasforma il tuo telefono in un display informativo per cucina, ingresso o ufficio.",
+  "f": [
+   "Orologio grande, data e fuso orario (automatico o a scelta)",
+   "Meteo in base alla posizione del telefono",
+   "La tua lista di attività – resta solo sul tuo dispositivo",
+   "Livello batteria, schermo intero, 24 lingue"
+  ],
+  "dl": "Scarica",
+  "run": "Avvia online",
+  "apk": "App Android",
+  "h": "Come salvaschermo: Impostazioni → Schermo → Salvaschermo → WDFOX Dashboard."
+ },
+ "fr": {
+  "n": "🇫🇷 Français",
+  "i": "Transforme ton téléphone en écran d’information pour la cuisine, l’entrée ou le bureau.",
+  "f": [
+   "Grande horloge, date et fuseau horaire (automatique ou au choix)",
+   "Météo selon la position du téléphone",
+   "Ta propre liste de tâches – reste uniquement sur ton appareil",
+   "Niveau de batterie, plein écran, 24 langues"
+  ],
+  "dl": "Télécharger",
+  "run": "Lancer en ligne",
+  "apk": "Application Android",
+  "h": "Comme économiseur d’écran : Paramètres → Affichage → Économiseur d’écran → WDFOX Dashboard."
+ },
+ "sv": {
+  "n": "🇸🇪 Svenska",
+  "i": "Gör din mobil till en infoskärm för köket, hallen eller kontoret.",
+  "f": [
+   "Stor klocka, datum och tidszon (automatisk eller valbar)",
+   "Väder efter mobilens plats",
+   "Egen uppgiftslista – stannar bara på din enhet",
+   "Batterinivå, helskärm, 24 språk"
+  ],
+  "dl": "Ladda ner",
+  "run": "Starta online",
+  "apk": "Android-app",
+  "h": "Som skärmsläckare: Inställningar → Skärm → Skärmsläckare → WDFOX Dashboard."
+ },
+ "bg": {
+  "n": "Български",
+  "i": "Превърнете телефона си в информационен екран за дома или офиса.",
+  "f": [
+   "Часовник, дата и часова зона",
+   "Местна прогноза",
+   "Задачи, запазени само на устройството",
+   "Батерия, цял екран и 24 езика"
+  ],
+  "dl": "Изтегляне",
+  "run": "Отваряне онлайн",
+  "apk": "Приложение за Android",
+  "h": "За скрийнсейвър изберете WDFOX Dashboard в настройките на дисплея."
+ },
+ "cs": {
+  "n": "Čeština",
+  "i": "Proměňte telefon v informační panel doma i v kanceláři.",
+  "f": [
+   "Hodiny, datum a časové pásmo",
+   "Počasí podle polohy",
+   "Úkoly uložené jen v zařízení",
+   "Baterie, celá obrazovka a 24 jazyků"
+  ],
+  "dl": "Stáhnout",
+  "run": "Spustit online",
+  "apk": "Aplikace pro Android",
+  "h": "V nastavení displeje zvolte jako spořič obrazovky WDFOX Dashboard."
+ },
+ "da": {
+  "n": "Dansk",
+  "i": "Brug telefonen som infoskærm derhjemme eller på kontoret.",
+  "f": [
+   "Ur, dato og tidszone",
+   "Lokalt vejr",
+   "Opgaver gemt på enheden",
+   "Batteri, fuld skærm og 24 sprog"
+  ],
+  "dl": "Hent",
+  "run": "Åbn online",
+  "apk": "Android-app",
+  "h": "Vælg WDFOX Dashboard som pauseskærm i skærmindstillingerne."
+ },
+ "et": {
+  "n": "Eesti",
+  "i": "Muutke telefon kodus või tööl infoekraaniks.",
+  "f": [
+   "Kell, kuupäev ja ajavöönd",
+   "Kohalik ilm",
+   "Ülesanded ainult teie seadmes",
+   "Aku, täisekraan ja 24 keelt"
+  ],
+  "dl": "Laadi alla",
+  "run": "Ava veebis",
+  "apk": "Androidi rakendus",
+  "h": "Valige ekraani seadetes ekraanisäästjaks WDFOX Dashboard."
+ },
+ "el": {
+  "n": "Ελληνικά",
+  "i": "Μετατρέψτε το κινητό σας σε οθόνη πληροφοριών για το σπίτι ή το γραφείο.",
+  "f": [
+   "Ρολόι, ημερομηνία και ζώνη ώρας",
+   "Τοπικός καιρός",
+   "Εργασίες μόνο στη συσκευή σας",
+   "Μπαταρία, πλήρης οθόνη και 24 γλώσσες"
+  ],
+  "dl": "Λήψη",
+  "run": "Άνοιγμα online",
+  "apk": "Εφαρμογή Android",
+  "h": "Στις ρυθμίσεις οθόνης επιλέξτε το WDFOX Dashboard ως προφύλαξη οθόνης."
+ },
+ "ga": {
+  "n": "Gaeilge",
+  "i": "Úsáid d’fhón mar scáileán eolais sa bhaile nó san oifig.",
+  "f": [
+   "Clog, dáta agus crios ama",
+   "Aimsir áitiúil",
+   "Tascanna ar do ghléas amháin",
+   "Ceallra, lánscáileán agus 24 teanga"
+  ],
+  "dl": "Íoslódáil",
+  "run": "Oscail ar líne",
+  "apk": "Aip Android",
+  "h": "Roghnaigh WDFOX Dashboard mar spárálaí scáileáin i socruithe an taispeántais."
+ },
+ "lv": {
+  "n": "Latviešu",
+  "i": "Pārvērtiet tālruni par informācijas ekrānu mājās vai birojā.",
+  "f": [
+   "Pulkstenis, datums un laika josla",
+   "Vietējie laikapstākļi",
+   "Uzdevumi tikai jūsu ierīcē",
+   "Akumulators, pilnekrāna režīms un 24 valodas"
+  ],
+  "dl": "Lejupielādēt",
+  "run": "Atvērt tiešsaistē",
+  "apk": "Android lietotne",
+  "h": "Displeja iestatījumos izvēlieties WDFOX Dashboard kā ekrānsaudzētāju."
+ },
+ "lt": {
+  "n": "Lietuvių",
+  "i": "Paverskite telefoną informaciniu ekranu namuose ar biure.",
+  "f": [
+   "Laikrodis, data ir laiko juosta",
+   "Vietos orai",
+   "Užduotys tik jūsų įrenginyje",
+   "Baterija, visas ekranas ir 24 kalbos"
+  ],
+  "dl": "Atsisiųsti",
+  "run": "Atverti internete",
+  "apk": "„Android“ programėlė",
+  "h": "Ekrano nustatymuose pasirinkite WDFOX Dashboard kaip ekrano užsklandą."
+ },
+ "hu": {
+  "n": "Magyar",
+  "i": "Használja telefonját információs kijelzőként otthon vagy az irodában.",
+  "f": [
+   "Óra, dátum és időzóna",
+   "Helyi időjárás",
+   "Feladatok csak a készülékén",
+   "Akkumulátor, teljes képernyő és 24 nyelv"
+  ],
+  "dl": "Letöltés",
+  "run": "Megnyitás online",
+  "apk": "Android-alkalmazás",
+  "h": "A kijelző beállításaiban válassza a WDFOX Dashboard alkalmazást képernyőkímélőként."
+ },
+ "mt": {
+  "n": "Malti",
+  "i": "Agħmel il-mowbajl tiegħek skrin ta’ informazzjoni għad-dar jew l-uffiċċju.",
+  "f": [
+   "Arloġġ, data u żona tal-ħin",
+   "Temp lokali",
+   "Kompiti fuq it-tagħmir tiegħek biss",
+   "Batterija, skrin sħiħ u 24 lingwa"
+  ],
+  "dl": "Niżżel",
+  "run": "Iftaħ online",
+  "apk": "App għal Android",
+  "h": "Fis-settings tal-iskrin agħżel WDFOX Dashboard bħala screensaver."
+ },
+ "nl": {
+  "n": "Nederlands",
+  "i": "Maak van je telefoon een informatiescherm voor thuis of op kantoor.",
+  "f": [
+   "Klok, datum en tijdzone",
+   "Lokaal weer",
+   "Taken alleen op je apparaat",
+   "Batterij, volledig scherm en 24 talen"
+  ],
+  "dl": "Downloaden",
+  "run": "Online openen",
+  "apk": "Android-app",
+  "h": "Kies WDFOX Dashboard als schermbeveiliging in de scherminstellingen."
+ },
+ "pt": {
+  "n": "Português",
+  "i": "Transforme o telemóvel num painel de informação em casa ou no escritório.",
+  "f": [
+   "Relógio, data e fuso horário",
+   "Meteorologia local",
+   "Tarefas guardadas apenas no dispositivo",
+   "Bateria, ecrã inteiro e 24 idiomas"
+  ],
+  "dl": "Descarregar",
+  "run": "Abrir online",
+  "apk": "Aplicação Android",
+  "h": "Nas definições do ecrã, escolha WDFOX Dashboard como proteção de ecrã."
+ },
+ "ro": {
+  "n": "Română",
+  "i": "Transformă telefonul într-un panou de informații acasă sau la birou.",
+  "f": [
+   "Ceas, dată și fus orar",
+   "Vremea locală",
+   "Sarcini stocate doar pe dispozitiv",
+   "Baterie, ecran complet și 24 de limbi"
+  ],
+  "dl": "Descarcă",
+  "run": "Deschide online",
+  "apk": "Aplicație Android",
+  "h": "În setările ecranului alege WDFOX Dashboard ca economizor de ecran."
+ },
+ "sl": {
+  "n": "Slovenščina",
+  "i": "Spremenite telefon v informacijski zaslon doma ali v pisarni.",
+  "f": [
+   "Ura, datum in časovni pas",
+   "Krajevno vreme",
+   "Opravila samo v vaši napravi",
+   "Baterija, celoten zaslon in 24 jezikov"
+  ],
+  "dl": "Prenesi",
+  "run": "Odpri v spletu",
+  "apk": "Aplikacija za Android",
+  "h": "V nastavitvah zaslona izberite WDFOX Dashboard za ohranjevalnik zaslona."
+ },
+ "fi": {
+  "n": "Suomi",
+  "i": "Tee puhelimestasi tietonäyttö kotiin tai toimistoon.",
+  "f": [
+   "Kello, päiväys ja aikavyöhyke",
+   "Paikallinen sää",
+   "Tehtävät vain omalla laitteellasi",
+   "Akku, koko näyttö ja 24 kieltä"
+  ],
+  "dl": "Lataa",
+  "run": "Avaa verkossa",
+  "apk": "Android-sovellus",
+  "h": "Valitse näytön asetuksista näytönsäästäjäksi WDFOX Dashboard."
+ }
 };
 const $=id=>document.getElementById(id);
 const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
@@ -69,18 +654,19 @@ function phoneLang(){
   for(const l of list){const c=String(l).slice(0,2).toLowerCase(); if(T[c]) return c;}
   return 'en';
 }
-let lang=get('wdfox-lang'); if(!T[lang]) lang=phoneLang();
+let lang=new URLSearchParams(location.search).get('lang')||get('wdfox-lang'); if(!Object.prototype.hasOwnProperty.call(T,lang))lang=phoneLang();
 $('lang').innerHTML=Object.entries(T).map(([k,v])=>`<option value="${k}">${v.n}</option>`).join('');
 function apply(){
-  const L=T[lang]; document.documentElement.lang=lang; $('lang').value=lang;
+  const L=T[lang]; document.documentElement.lang=lang; showUpdateGuide(lang); $('lang').value=lang; $('run').parentNode.href='app.html?lang='+lang;
   $('intro').textContent=L.i; $('dl').textContent=L.dl; $('run').textContent=L.run; $('apk').textContent=L.apk; $('hint').textContent=L.h;
   $('feat').innerHTML=L.f.map(x=>`<li>${x}</li>`).join('');
 }
-$('lang').addEventListener('change',e=>{lang=e.target.value;set('wdfox-lang',lang);apply();});
+$('lang').addEventListener('change',e=>{lang=e.target.value;set('wdfox-lang',lang); if(location.search.includes('lang='))history.replaceState(null,'',location.pathname+'?lang='+lang+location.hash);apply();});
 apply();
 fetch('version.json?t='+Date.now()).then(r=>r.json()).then(j=>{
   $('apkV').textContent='v'+String(j.versionName).replace(/[^0-9.]/g,'');
   $('apkA').href='WDFOX_Dashboard.apk?v='+Number(j.versionCode);
+  $('guideAPK').href=$('apkA').href; $('guideVersion').textContent=$('apkV').textContent;
 }).catch(()=>{});
 }
 </script>
