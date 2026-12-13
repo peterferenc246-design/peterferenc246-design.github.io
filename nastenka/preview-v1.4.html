@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WDFOX Dashboard v1.4 Preview</title>
+<style>
+:root{--bg:#0e1116;--ink:#f2f4f7;--dim:#8a93a3;--acc:#ff7a1a;--card:#171c24;--line:#2a313d}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,Segoe UI,Roboto,sans-serif;overflow:hidden}
+#app{height:100vh;height:100dvh;display:grid;grid-template-rows:auto auto auto 1fr auto;gap:1.6vh;padding:2vh 4vw}
+#top{display:flex;align-items:center;justify-content:space-between;gap:2vw}
+#brand{flex:none;text-decoration:none;color:inherit}
+#brand{display:flex;align-items:center;gap:2.5vw}
+#brand svg{width:min(13vw,8vh);height:min(13vw,8vh);flex:none}
+#bn{font-weight:800;font-size:min(6.5vw,4.4vh);line-height:1}
+#bn b{color:var(--acc)}
+#bs{font-size:min(3.4vw,2.2vh);color:var(--dim);letter-spacing:.04em}
+#right{display:flex;align-items:center;gap:2.5vw;flex:none}
+#bat{display:none;align-items:center;gap:5px;white-space:nowrap;font-size:min(4vw,2.6vh);font-weight:700;font-variant-numeric:tabular-nums}
+#bat i{position:relative;display:inline-block;width:1.9em;height:1em;border:2px solid currentColor;border-radius:4px}
+#bat i::after{content:"";position:absolute;right:-5px;top:25%;width:3px;height:50%;background:currentColor;border-radius:0 2px 2px 0}
+#bat b{position:absolute;left:1px;top:1px;bottom:1px;border-radius:2px;background:#3ccf6e}
+#bat.low b{background:#ff4d4d}#bat.low{color:#ff6b6b}
+#lang{font-size:17px;padding:10px 8px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+#time{font-size:min(25vw,26vh);font-weight:800;line-height:1;letter-spacing:-.02em;text-align:center;font-variant-numeric:tabular-nums}
+#tzrow{display:flex;justify-content:center;margin-top:.8vh}
+#tz{font-size:16px;max-width:92%;padding:8px 10px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--dim)}
+#date{font-size:min(5.8vw,4.5vh);color:var(--dim);text-align:center;margin-top:.8vh}
+#wx{display:flex;justify-content:center;align-items:center;gap:4vw;background:var(--card);border-radius:20px;padding:1.8vh 3vw}
+#wxI{font-size:min(14vw,10vh)}
+#wxT{font-size:min(13vw,9vh);font-weight:800}
+#wxD{font-size:min(4.8vw,3.6vh);color:var(--dim);line-height:1.3;white-space:pre-line}
+#tasks{background:var(--card);border-radius:20px;padding:1.8vh 3vw;overflow:auto}
+#tasks h2{margin:0 0 1vh;font-size:min(6vw,4.2vh);color:var(--acc)}
+#list{list-style:none;margin:0;padding:0}
+#list li{display:flex;align-items:center;gap:3vw;font-size:min(7vw,4.8vh);padding:1vh 0;border-bottom:1px solid var(--line)}
+#list li.done span{text-decoration:line-through;color:var(--dim)}
+#list input{width:min(8vw,5vh);height:min(8vw,5vh);accent-color:var(--acc);flex:none}
+#list span{flex:1;cursor:text}
+#list button{background:none;border:0;color:var(--dim);font-size:min(7vw,4.8vh);cursor:pointer;padding:0 1vw}
+#list .ed{flex:1;font-size:min(6vw,4.2vh);padding:6px 10px;border-radius:10px;border:2px solid var(--acc);background:var(--bg);color:var(--ink)}
+form{display:flex;gap:2vw;margin-top:1.5vh}
+form input{flex:1;font-size:18px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+form button,#fs{font-size:18px;padding:12px 18px;border-radius:12px;border:0;background:var(--acc);color:#111;font-weight:700}
+#foot{display:flex;gap:2vw;align-items:stretch}
+#web{flex:1;display:flex;align-items:center;gap:2vw;text-decoration:none;color:#111;background:linear-gradient(90deg,#ff7a1a,#ffb400);border-radius:16px;padding:10px 14px;min-height:52px}
+#web small{display:block;font-size:min(3.6vw,2.2vh);font-weight:600;opacity:.8}
+#web strong{display:block;white-space:nowrap;font-size:min(4.6vw,3vh);line-height:1.1}
+#web em{margin-left:auto;font-style:normal;font-size:min(7vw,4.5vh);font-weight:800}
+#upd{display:none;flex:none;max-width:34%;font-size:15px;overflow-wrap:anywhere;line-height:1.15;padding:8px 10px;border-radius:12px;border:1px solid var(--acc);background:var(--card);color:var(--acc);font-weight:700}
+#upd small{display:block;font-weight:400;color:var(--dim);font-size:12px}
+#msg{position:fixed;left:50%;top:14px;transform:translateX(-50%);max-width:90%;min-width:70%;background:#222a36;color:var(--ink);border:1px solid var(--acc);padding:12px 16px;border-radius:14px;font-size:17px;display:none;z-index:9;text-align:center}
+#fs{flex:none;max-width:32%;font-size:16px;line-height:1.15;padding:8px 10px}
+body.typing #clock,body.typing #wx,body.typing #foot{display:none}
+body.typing #app{grid-template-rows:auto 1fr!important;grid-template-columns:minmax(0,1fr)!important}
+body.typing #tasks{grid-column:1!important}
+@media (orientation:landscape){#app{grid-template-columns:1.3fr 1fr;grid-template-rows:auto auto 1fr auto}#foot{grid-column:1/3}#top{grid-column:1/3}#clock{grid-row:2}#wx{grid-column:2;grid-row:2}#tasks{grid-column:1/3}#time{font-size:min(15vw,24vh)}}
+#app{height:auto;min-height:100vh;grid-template-rows:auto auto auto minmax(100px,1fr) auto auto}body{overflow:auto}#kitchen{grid-column:1/-1;background:var(--card);border-radius:20px;padding:16px}#kitchen h2{color:var(--acc);margin:0 0 12px}.kt{border-top:1px solid var(--line);padding:12px 0}.kt input,.kt button{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px;margin:4px}.kt input{width:90px}.kt strong{display:block;color:var(--acc);font-size:32px;font-variant-numeric:tabular-nums}.kt small{display:block;color:var(--dim)}body.typing #kitchen{display:none}</style>
+</head>
+<body>
+<div id="app">
+  <div id="top">
+    <a id="brand" href="https://www.foxprof.club" target="_blank" rel="noopener">
+      <!-- LOGO: nahradiť vlastným logom (SVG alebo <img src="data:image/png;base64,...">) -->
+      <svg viewBox="0 0 100 100" aria-label="WDFOX">
+        <polygon points="12,8 38,34 22,52" fill="#ff7a1a"/>
+        <polygon points="88,8 62,34 78,52" fill="#ff7a1a"/>
+        <polygon points="18,14 33,32 24,44" fill="#3a1d0a"/>
+        <polygon points="82,14 67,32 76,44" fill="#3a1d0a"/>
+        <polygon points="22,30 78,30 92,56 50,94 8,56" fill="#ff7a1a"/>
+        <polygon points="8,56 50,94 50,66 30,58" fill="#fff"/>
+        <polygon points="92,56 50,94 50,66 70,58" fill="#fff"/>
+        <polygon points="44,84 56,84 50,94" fill="#111"/>
+        <circle cx="36" cy="52" r="4.5" fill="#111"/>
+        <circle cx="64" cy="52" r="4.5" fill="#111"/>
+      </svg>
+      <div><div id="bn">WD<b>FOX</b></div><div id="bs">WebDesign</div></div>
+    </a>
+    <div id="right"><div id="bat"><i><b id="batF"></b></i><span id="batT"></span></div><select id="lang" aria-label="Language"></select></div>
+  </div>
+  <div id="clock"><div id="time">--:--</div><div id="date"></div><div id="tzrow"><select id="tz"></select></div></div>
+  <div id="wx"><div id="wxI">⏳</div><div><div id="wxT">--°</div><div id="wxD"></div></div></div>
+  <div id="tasks">
+    <h2 id="tH"></h2>
+    <ul id="list"></ul>
+    <form id="add"><input id="new" autocomplete="off"><button id="addB"></button></form>
+  </div>
+  <div id="foot">
+    <a id="web" href="https://www.foxprof.club" target="_blank" rel="noopener"><div><small id="webL"></small><strong>www.foxprof.club</strong></div><em>›</em></a>
+    <button id="fs"></button>
+    <button id="upd"></button>
+  </div>
+  <section id="kitchen"><h2 id="ktTitle"></h2><div id="ktList"></div></section><div id="msg" role="status"></div>
+</div>
+<script>
+{
+// === EINSTELLUNGEN / NASTAVENIA ===
+// Záložné miesto, ak telefón polohu neposkytne / Fallback-Ort
+const DEF={lat:48.55,lon:12.17,name:'Kumhausen'};
+
+const LANGS={
+ de:{n:'🇩🇪 Deutsch',loc:'de-DE',t:'Aufgaben für heute',ph:'Neue Aufgabe…',add:'Hinzufügen',fs:'Vollbild',ld:'Wetter wird geladen…',na:'Wetter nicht verfügbar (Internet prüfen)',wind:'Wind',del:'Löschen',ed:'Bearbeiten',web:'Besuchen Sie meine Webseite',tz:'Automatisch (Telefon)',u:['Aktualisieren','Suche nach Updates…','Du hast die neueste Version.','Update wird heruntergeladen… ','Installation – bitte bestätigen.','Update fehlgeschlagen. Internet prüfen.','Bitte „Apps aus dieser Quelle zulassen“ aktivieren und erneut tippen.','Neue Version {v} verfügbar – auf „Aktualisieren“ tippen.'],
+  w:['klar','überwiegend klar','teilweise bewölkt','bedeckt','Nebel','Nieselregen','Regen','gefrierender Regen','Schneefall','Regenschauer','Schneeschauer','Gewitter']},
+ en:{n:'🇬🇧 English',loc:'en-GB',t:'Tasks for today',ph:'New task…',add:'Add',fs:'Fullscreen',ld:'Loading weather…',na:'Weather unavailable (check internet)',wind:'wind',del:'Delete',ed:'Edit',web:'Visit my website',tz:'Automatic (phone)',u:['Update','Checking for updates…','You have the latest version.','Downloading update… ','Installing – please confirm.','Update failed. Check internet.','Please enable “Allow from this source” and tap again.','New version {v} available – tap “Update”.'],
+  w:['clear','mostly clear','partly cloudy','overcast','fog','drizzle','rain','freezing rain','snowfall','rain showers','snow showers','thunderstorm']},
+ sk:{n:'🇸🇰 Slovenčina',loc:'sk-SK',t:'Úlohy na dnes',ph:'Nová úloha…',add:'Pridať',fs:'Celá obrazovka',ld:'Načítavam počasie…',na:'Počasie nedostupné (skontroluj internet)',wind:'vietor',del:'Zmazať',ed:'Upraviť',web:'Navštívte moju webstránku',tz:'Automaticky (telefón)',u:['Aktualizovať','Hľadám aktualizácie…','Máš najnovšiu verziu.','Sťahujem aktualizáciu… ','Inštalácia – potvrď prosím.','Aktualizácia zlyhala. Skontroluj internet.','Zapni „Povoliť z tohto zdroja“ a ťukni znova.','Je dostupná nová verzia {v} – ťukni na „Aktualizovať“.'],
+  w:['jasno','prevažne jasno','polooblačno','zamračené','hmla','mrholenie','dážď','mrznúci dážď','sneženie','prehánky','snehové prehánky','búrka']},
+ hr:{n:'🇭🇷 Hrvatski',loc:'hr-HR',t:'Zadaci za danas',ph:'Novi zadatak…',add:'Dodaj',fs:'Cijeli zaslon',ld:'Učitavam vrijeme…',na:'Vrijeme nedostupno (provjeri internet)',wind:'vjetar',del:'Obriši',ed:'Uredi',web:'Posjetite moju web stranicu',tz:'Automatski (telefon)',u:['Ažuriraj','Tražim ažuriranja…','Imaš najnoviju verziju.','Preuzimam ažuriranje… ','Instalacija – molim potvrdi.','Ažuriranje nije uspjelo. Provjeri internet.','Uključi „Dopusti iz ovog izvora“ i dodirni ponovno.','Dostupna je nova verzija {v} – dodirni „Ažuriraj“.'],
+  w:['vedro','pretežno vedro','djelomično oblačno','oblačno','magla','rosulja','kiša','ledena kiša','snijeg','pljuskovi','snježni pljuskovi','grmljavina']},
+ pl:{n:'🇵🇱 Polski',loc:'pl-PL',t:'Zadania na dziś',ph:'Nowe zadanie…',add:'Dodaj',fs:'Pełny ekran',ld:'Ładowanie pogody…',na:'Pogoda niedostępna (sprawdź internet)',wind:'wiatr',del:'Usuń',ed:'Edytuj',web:'Odwiedź moją stronę',tz:'Automatycznie (telefon)',u:['Aktualizuj','Szukam aktualizacji…','Masz najnowszą wersję.','Pobieram aktualizację… ','Instalacja – potwierdź.','Aktualizacja nieudana. Sprawdź internet.','Włącz „Zezwalaj z tego źródła“ i dotknij ponownie.','Dostępna nowa wersja {v} – dotknij „Aktualizuj“.'],
+  w:['bezchmurnie','przeważnie bezchmurnie','częściowe zachmurzenie','pochmurno','mgła','mżawka','deszcz','marznący deszcz','opady śniegu','przelotny deszcz','przelotny śnieg','burza']},
+ es:{n:'🇪🇸 Español',loc:'es-ES',t:'Tareas de hoy',ph:'Nueva tarea…',add:'Añadir',fs:'Pantalla completa',ld:'Cargando el tiempo…',na:'Tiempo no disponible (revisa internet)',wind:'viento',del:'Eliminar',ed:'Editar',web:'Visita mi página web',tz:'Automático (teléfono)',u:['Actualizar','Buscando actualizaciones…','Tienes la última versión.','Descargando actualización… ','Instalando – confirma, por favor.','Error al actualizar. Revisa internet.','Activa «Permitir de esta fuente» y vuelve a tocar.','Nueva versión {v} disponible – toca «Actualizar».'],
+  w:['despejado','mayormente despejado','parcialmente nublado','cubierto','niebla','llovizna','lluvia','lluvia helada','nieve','chubascos','chubascos de nieve','tormenta']},
+ it:{n:'🇮🇹 Italiano',loc:'it-IT',t:'Attività di oggi',ph:'Nuova attività…',add:'Aggiungi',fs:'Schermo intero',ld:'Caricamento meteo…',na:'Meteo non disponibile (controlla internet)',wind:'vento',del:'Elimina',ed:'Modifica',web:'Visita il mio sito',tz:'Automatico (telefono)',u:['Aggiorna','Ricerca aggiornamenti…','Hai l’ultima versione.','Download aggiornamento… ','Installazione – conferma.','Aggiornamento non riuscito. Controlla internet.','Attiva «Consenti da questa fonte» e tocca di nuovo.','Nuova versione {v} disponibile – tocca «Aggiorna».'],
+  w:['sereno','prevalentemente sereno','parzialmente nuvoloso','coperto','nebbia','pioviggine','pioggia','pioggia gelata','neve','rovesci','rovesci di neve','temporale']},
+ fr:{n:'🇫🇷 Français',loc:'fr-FR',t:'Tâches du jour',ph:'Nouvelle tâche…',add:'Ajouter',fs:'Plein écran',ld:'Chargement de la météo…',na:'Météo indisponible (vérifiez internet)',wind:'vent',del:'Supprimer',ed:'Modifier',web:'Visitez mon site web',tz:'Automatique (téléphone)',u:['Mettre à jour','Recherche de mises à jour…','Tu as la dernière version.','Téléchargement… ','Installation – merci de confirmer.','Échec de la mise à jour. Vérifie internet.','Active « Autoriser cette source » puis touche à nouveau.','Nouvelle version {v} disponible – touche « Mettre à jour ».'],
+  w:['dégagé','plutôt dégagé','partiellement nuageux','couvert','brouillard','bruine','pluie','pluie verglaçante','neige','averses','averses de neige','orage']},
+ sv:{n:'🇸🇪 Svenska',loc:'sv-SE',t:'Uppgifter för idag',ph:'Ny uppgift…',add:'Lägg till',fs:'Helskärm',ld:'Laddar väder…',na:'Väder ej tillgängligt (kontrollera internet)',wind:'vind',del:'Ta bort',ed:'Redigera',web:'Besök min webbplats',tz:'Automatiskt (telefon)',u:['Uppdatera','Söker efter uppdateringar…','Du har den senaste versionen.','Laddar ner uppdatering… ','Installerar – bekräfta.','Uppdateringen misslyckades. Kontrollera internet.','Aktivera ”Tillåt från den här källan” och tryck igen.','Ny version {v} finns – tryck på ”Uppdatera”.'],
+  w:['klart','mestadels klart','växlande molnighet','mulet','dimma','duggregn','regn','underkylt regn','snöfall','regnskurar','snöbyar','åska']}
+};
+for(const [k,v] of Object.entries({"bg":{"n":"Български","loc":"bg-BG","t":"Задачи за днес","ph":"Нова задача","add":"Добави","fs":"Цял екран","ld":"Зареждане на времето","na":"Времето е недостъпно","wind":"вятър","del":"Изтрий","ed":"Редактирай","web":"Посетете моя сайт","tz":"Автоматично (телефон)"},"cs":{"n":"Čeština","loc":"cs-CZ","t":"Úkoly na dnes","ph":"Nový úkol","add":"Přidat","fs":"Celá obrazovka","ld":"Načítání počasí","na":"Počasí nedostupné","wind":"vítr","del":"Smazat","ed":"Upravit","web":"Navštivte můj web","tz":"Automaticky (telefon)"},"da":{"n":"Dansk","loc":"da-DK","t":"Dagens opgaver","ph":"Ny opgave","add":"Tilføj","fs":"Fuld skærm","ld":"Henter vejret","na":"Vejret er utilgængeligt","wind":"vind","del":"Slet","ed":"Rediger","web":"Besøg min hjemmeside","tz":"Automatisk (telefon)"},"et":{"n":"Eesti","loc":"et-EE","t":"Tänased ülesanded","ph":"Uus ülesanne","add":"Lisa","fs":"Täisekraan","ld":"Ilma laadimine","na":"Ilm pole saadaval","wind":"tuul","del":"Kustuta","ed":"Muuda","web":"Külasta minu veebilehte","tz":"Automaatne (telefon)"},"el":{"n":"Ελληνικά","loc":"el-GR","t":"Σημερινές εργασίες","ph":"Νέα εργασία","add":"Προσθήκη","fs":"Πλήρης οθόνη","ld":"Φόρτωση καιρού","na":"Ο καιρός δεν είναι διαθέσιμος","wind":"άνεμος","del":"Διαγραφή","ed":"Επεξεργασία","web":"Επισκεφθείτε τον ιστότοπό μου","tz":"Αυτόματα (τηλέφωνο)"},"ga":{"n":"Gaeilge","loc":"ga-IE","t":"Tascanna inniu","ph":"Tasc nua","add":"Cuir leis","fs":"Lánscáileán","ld":"Aimsir á lódáil","na":"Aimsir gan fáil","wind":"gaoth","del":"Scrios","ed":"Cuir in eagar","web":"Tabhair cuairt ar mo shuíomh","tz":"Uathoibríoch (fón)"},"lv":{"n":"Latviešu","loc":"lv-LV","t":"Šodienas uzdevumi","ph":"Jauns uzdevums","add":"Pievienot","fs":"Pilnekrāns","ld":"Ielādē laikapstākļus","na":"Laikapstākļi nav pieejami","wind":"vējš","del":"Dzēst","ed":"Rediģēt","web":"Apmeklējiet manu vietni","tz":"Automātiski (tālrunis)"},"lt":{"n":"Lietuvių","loc":"lt-LT","t":"Šiandienos užduotys","ph":"Nauja užduotis","add":"Pridėti","fs":"Visas ekranas","ld":"Įkeliami orai","na":"Orai nepasiekiami","wind":"vėjas","del":"Ištrinti","ed":"Redaguoti","web":"Apsilankykite mano svetainėje","tz":"Automatiškai (telefonas)"},"hu":{"n":"Magyar","loc":"hu-HU","t":"Mai feladatok","ph":"Új feladat","add":"Hozzáadás","fs":"Teljes képernyő","ld":"Időjárás betöltése","na":"Időjárás nem elérhető","wind":"szél","del":"Törlés","ed":"Szerkesztés","web":"Látogassa meg weboldalamat","tz":"Automatikus (telefon)"},"mt":{"n":"Malti","loc":"mt-MT","t":"Kompiti tal-lum","ph":"Kompitu ġdid","add":"Żid","fs":"Skrin sħiħ","ld":"Qed jitgħabba t-temp","na":"It-temp mhux disponibbli","wind":"riħ","del":"Ħassar","ed":"Editja","web":"Żur is-sit tiegħi","tz":"Awtomatiku (telefon)"},"nl":{"n":"Nederlands","loc":"nl-NL","t":"Taken voor vandaag","ph":"Nieuwe taak","add":"Toevoegen","fs":"Volledig scherm","ld":"Weer laden","na":"Weer niet beschikbaar","wind":"wind","del":"Verwijderen","ed":"Bewerken","web":"Bezoek mijn website","tz":"Automatisch (telefoon)"},"pt":{"n":"Português","loc":"pt-PT","t":"Tarefas de hoje","ph":"Nova tarefa","add":"Adicionar","fs":"Ecrã inteiro","ld":"A carregar o tempo","na":"Tempo indisponível","wind":"vento","del":"Eliminar","ed":"Editar","web":"Visite o meu site","tz":"Automático (telefone)"},"ro":{"n":"Română","loc":"ro-RO","t":"Sarcini pentru azi","ph":"Sarcină nouă","add":"Adaugă","fs":"Ecran complet","ld":"Se încarcă vremea","na":"Vreme indisponibilă","wind":"vânt","del":"Șterge","ed":"Editează","web":"Vizitați site-ul meu","tz":"Automat (telefon)"},"sl":{"n":"Slovenščina","loc":"sl-SI","t":"Današnje naloge","ph":"Nova naloga","add":"Dodaj","fs":"Celozaslonsko","ld":"Nalaganje vremena","na":"Vreme ni na voljo","wind":"veter","del":"Izbriši","ed":"Uredi","web":"Obiščite mojo spletno stran","tz":"Samodejno (telefon)"},"fi":{"n":"Suomi","loc":"fi-FI","t":"Tämän päivän tehtävät","ph":"Uusi tehtävä","add":"Lisää","fs":"Koko näyttö","ld":"Säätä ladataan","na":"Sää ei saatavilla","wind":"tuuli","del":"Poista","ed":"Muokkaa","web":"Vieraile sivustollani","tz":"Automaattinen (puhelin)"}})) LANGS[k]={...LANGS.en,...v};
+for(const [k,v] of Object.entries({"bg":["ясно","предимно ясно","частично облачно","облачно","мъгла","ръмеж","дъжд","леден дъжд","сняг","превалявания","снежни превалявания","гръмотевична буря"],"cs":["jasno","převážně jasno","polojasno","zataženo","mlha","mrholení","déšť","mrznoucí déšť","sněžení","přeháňky","sněhové přeháňky","bouřka"],"da":["klart","mest klart","delvist skyet","overskyet","tåge","støvregn","regn","isslag","snefald","regnbyger","snebyger","tordenvejr"],"et":["selge","enamasti selge","osaliselt pilves","pilves","udu","uduvihm","vihm","jäätuv vihm","lumesadu","vihmahood","lumehood","äike"],"el":["αίθριος","κυρίως αίθριος","μερική νέφωση","συννεφιά","ομίχλη","ψιχάλα","βροχή","παγωμένη βροχή","χιόνι","μπόρες","χιονομπόρες","καταιγίδα"],"ga":["glan","glan den chuid is mó","páirtscamallach","scamallach","ceo","ceobhrán","báisteach","báisteach reo","sneachta","cithfholcadáin báistí","cithfholcadáin sneachta","stoirm thoirní"],"lv":["skaidrs","pārsvarā skaidrs","daļēji mākoņains","apmācies","migla","smidzinošs lietus","lietus","sasalstošs lietus","sniegs","lietusgāzes","sniega brāzmas","pērkona negaiss"],"lt":["giedra","daugiausia giedra","dalinai debesuota","debesuota","rūkas","dulksna","lietus","lijundra","sniegas","liūtys","sniego liūtys","perkūnija"],"hu":["derült","többnyire derült","részben felhős","borult","köd","szitálás","eső","ónos eső","havazás","zápor","hózápor","zivatar"],"mt":["ċar","l-aktar ċar","parzjalment imsaħħab","imsaħħab","ċpar","raxx","xita","xita ffriżata","borra","ħalbiet tax-xita","ħalbiet tas-silġ","maltempata bir-ragħad"],"nl":["helder","meestal helder","half bewolkt","bewolkt","mist","motregen","regen","ijzel","sneeuw","regenbuien","sneeuwbuien","onweer"],"pt":["limpo","geralmente limpo","parcialmente nublado","nublado","nevoeiro","chuvisco","chuva","chuva gelada","neve","aguaceiros","aguaceiros de neve","trovoada"],"ro":["senin","predominant senin","parțial noros","înnorat","ceață","burniță","ploaie","ploaie înghețată","ninsoare","averse","averse de ninsoare","furtună"],"sl":["jasno","pretežno jasno","delno oblačno","oblačno","megla","rosenje","dež","zmrzujoč dež","sneženje","plohe","snežne plohe","nevihta"],"fi":["selkeää","enimmäkseen selkeää","puolipilvistä","pilvistä","sumua","tihkusadetta","sadetta","jäätävää sadetta","lumisadetta","sadekuuroja","lumikuuroja","ukkosta"]})) LANGS[k].w=v;
+for(const [k,v] of Object.entries({"bg":["Обнови","Проверка за обновления…","Имате най-новата версия.","Изтегляне…","Потвърдете инсталацията.","Грешка при обновяване.","Разрешете инсталиране от този източник.","Нова версия {v} – натиснете Обнови."],"cs":["Aktualizovat","Hledám aktualizace…","Máte nejnovější verzi.","Stahuji aktualizaci…","Potvrďte instalaci.","Aktualizace selhala.","Povolte instalaci z tohoto zdroje.","Nová verze {v} – klepněte na Aktualizovat."],"da":["Opdater","Søger efter opdateringer…","Du har nyeste version.","Henter opdatering…","Bekræft installationen.","Opdatering mislykkedes.","Tillad installation fra denne kilde.","Ny version {v} – tryk på Opdater."],"et":["Uuenda","Uuenduste otsimine…","Sul on uusim versioon.","Uuenduse allalaadimine…","Kinnita paigaldamine.","Uuendamine ebaõnnestus.","Luba paigaldamine sellest allikast.","Uus versioon {v} – vajuta Uuenda."],"el":["Ενημέρωση","Έλεγχος ενημερώσεων…","Έχετε την τελευταία έκδοση.","Λήψη ενημέρωσης…","Επιβεβαιώστε την εγκατάσταση.","Η ενημέρωση απέτυχε.","Επιτρέψτε εγκατάσταση από αυτήν την πηγή.","Νέα έκδοση {v} – πατήστε Ενημέρωση."],"ga":["Nuashonraigh","Ag seiceáil nuashonruithe…","Tá an leagan is déanaí agat.","Nuashonrú á íoslódáil…","Deimhnigh an tsuiteáil.","Theip ar an nuashonrú.","Ceadaigh suiteáil ón bhfoinse seo.","Leagan nua {v} – tapáil Nuashonraigh."],"lv":["Atjaunināt","Meklē atjauninājumus…","Jums ir jaunākā versija.","Lejupielādē atjauninājumu…","Apstipriniet instalēšanu.","Atjaunināšana neizdevās.","Atļaujiet instalēšanu no šī avota.","Jauna versija {v} – spiediet Atjaunināt."],"lt":["Atnaujinti","Ieškoma naujinių…","Turite naujausią versiją.","Atsiunčiamas naujinys…","Patvirtinkite diegimą.","Atnaujinti nepavyko.","Leiskite diegti iš šio šaltinio.","Nauja versija {v} – spauskite Atnaujinti."],"hu":["Frissítés","Frissítések keresése…","A legújabb verzió van telepítve.","Frissítés letöltése…","Erősítse meg a telepítést.","A frissítés sikertelen.","Engedélyezze a telepítést ebből a forrásból.","Új verzió {v} – koppintson a Frissítésre."],"mt":["Aġġorna","Qed jiċċekkja għal aġġornamenti…","Għandek l-aħħar verżjoni.","Qed jitniżżel l-aġġornament…","Ikkonferma l-installazzjoni.","L-aġġornament falla.","Ippermetti installazzjoni minn dan is-sors.","Verżjoni ġdida {v} – agħfas Aġġorna."],"nl":["Bijwerken","Zoeken naar updates…","Je hebt de nieuwste versie.","Update downloaden…","Bevestig de installatie.","Bijwerken mislukt.","Sta installatie uit deze bron toe.","Nieuwe versie {v} – tik op Bijwerken."],"pt":["Atualizar","A procurar atualizações…","Tem a versão mais recente.","A descarregar atualização…","Confirme a instalação.","Falha na atualização.","Permita a instalação desta fonte.","Nova versão {v} – toque em Atualizar."],"ro":["Actualizează","Se caută actualizări…","Ai ultima versiune.","Se descarcă actualizarea…","Confirmă instalarea.","Actualizarea a eșuat.","Permite instalarea din această sursă.","Versiune nouă {v} – apasă Actualizează."],"sl":["Posodobi","Iskanje posodobitev…","Imate najnovejšo različico.","Prenos posodobitve…","Potrdite namestitev.","Posodobitev ni uspela.","Dovolite namestitev iz tega vira.","Nova različica {v} – pritisnite Posodobi."],"fi":["Päivitä","Etsitään päivityksiä…","Sinulla on uusin versio.","Ladataan päivitystä…","Vahvista asennus.","Päivitys epäonnistui.","Salli asennus tästä lähteestä.","Uusi versio {v} – paina Päivitä."]})) LANGS[k].u=v;
+// WMO kód → [ikona, index skupiny]
+const WX={0:['☀️',0],1:['🌤️',1],2:['⛅',2],3:['☁️',3],45:['🌫️',4],48:['🌫️',4],51:['🌦️',5],53:['🌦️',5],55:['🌧️',5],56:['🌧️',7],57:['🌧️',7],61:['🌧️',6],63:['🌧️',6],65:['🌧️',6],66:['🌧️',7],67:['🌧️',7],71:['🌨️',8],73:['🌨️',8],75:['❄️',8],77:['🌨️',8],80:['🌦️',9],81:['🌧️',9],82:['⛈️',9],85:['🌨️',10],86:['❄️',10],95:['⛈️',11],96:['⛈️',11],99:['⛈️',11]};
+
+const $=id=>document.getElementById(id);
+const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+
+// jazyk: ručná voľba > jazyk telefónu > angličtina
+function phoneLang(){
+  const list=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||''];
+  for(const l of list){ const c=String(l).slice(0,2).toLowerCase(); if(LANGS[c]) return c; }
+  return 'en';
+}
+let lang=get('wdfox-preview-lang'); if(!LANGS[lang]) lang=phoneLang();
+let L=LANGS[lang], wxData=null;
+
+$('lang').innerHTML=Object.entries(LANGS).map(([k,v])=>`<option value="${k}">${v.n} (${k.toUpperCase()})</option>`).join('');
+$('lang').value=lang;
+$('lang').addEventListener('change',e=>{lang=e.target.value;L=LANGS[lang];set('wdfox-preview-lang',lang);applyLang();});
+
+function applyLang(){
+  document.documentElement.lang=lang;
+  $('tH').textContent=L.t; $('new').placeholder=L.ph; $('addB').textContent=L.add; $('fs').textContent=L.fs; $('webL').textContent=L.web; $('tz').setAttribute('aria-label',L.tz); updLabel(); fillTZ();
+  tick(); drawWx(); render(); renderKT();
+}
+
+const phoneTZ=(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){return ''}})();
+let zones=[]; try{zones=Intl.supportedValuesOf('timeZone')}catch(e){}
+if(!zones.length) zones=['Europe/Berlin','Europe/Bratislava','Europe/London','Europe/Zagreb','Europe/Warsaw','Europe/Madrid','Europe/Rome','Europe/Paris','Europe/Stockholm','Europe/Kiev','Europe/Istanbul','Europe/Moscow','America/New_York','America/Chicago','America/Denver','America/Los_Angeles','America/Sao_Paulo','Asia/Dubai','Asia/Kolkata','Asia/Bangkok','Asia/Shanghai','Asia/Tokyo','Australia/Sydney','Pacific/Auckland','UTC'];
+let tzSel=get('wdfox-preview-tz')||'auto';
+const curTZ=()=>tzSel==='auto'?(phoneTZ||undefined):tzSel;
+function offs(z){try{const p=new Intl.DateTimeFormat('en',{timeZone:z,timeZoneName:'shortOffset'}).formatToParts(new Date());return (p.find(x=>x.type==='timeZoneName')||{}).value||''}catch(e){return ''}}
+function fillTZ(){
+  $('tz').innerHTML=`<option value="auto">📱 ${phoneTZ?phoneTZ.replace(/_/g,' ')+' ('+offs(phoneTZ)+') · auto':L.tz}</option>`+
+    zones.map(z=>`<option value="${z}">${z.replace(/_/g,' ')} (${offs(z)})</option>`).join('');
+  $('tz').value=tzSel; if($('tz').value!==tzSel){tzSel='auto';$('tz').value='auto'}
+}
+$('tz').addEventListener('change',e=>{tzSel=e.target.value;set('wdfox-preview-tz',tzSel);tick()});
+function tick(){
+  const d=new Date(), z=curTZ();
+  let hm; try{const p=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:z}).formatToParts(d);hm=p.find(x=>x.type==='hour').value+':'+p.find(x=>x.type==='minute').value}catch(e){hm=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
+  $('time').textContent=hm;
+  let s; try{ s=new Intl.DateTimeFormat(L.loc,{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:z}).format(d);}catch(e){s=d.toLocaleDateString();}
+  $('date').textContent=s.charAt(0).toUpperCase()+s.slice(1);
+}
+setInterval(tick,1000);
+
+let pos=null; try{pos=JSON.parse(get('wdfox-preview-pos'))}catch(e){}
+if(!pos) pos={...DEF};
+function drawWx(){
+  if(wxData===null){$('wxD').textContent=L.ld;return}
+  if(wxData===false){$('wxI').textContent='⚠️';$('wxD').textContent=L.na;return}
+  const c=wxData.current, w=WX[c.weather_code]||['🌡️',3];
+  $('wxI').textContent=w[0];
+  $('wxT').textContent=Math.round(c.temperature_2m)+'°';
+  $('wxD').textContent=`📍 ${pos.name} · ${L.w[w[1]]}\n${Math.round(wxData.daily.temperature_2m_max[0])}° / ${Math.round(wxData.daily.temperature_2m_min[0])}° · ${L.wind} ${Math.round(c.wind_speed_10m)} km/h`;
+}
+function locate(){
+  return new Promise(res=>{
+    if(!navigator.geolocation) return res(false);
+    navigator.geolocation.getCurrentPosition(p=>res({lat:p.coords.latitude,lon:p.coords.longitude}),()=>res(false),{timeout:15000,maximumAge:10*60*1000});
+  });
+}
+async function placeName(lat,lon){
+  try{
+    const r=await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=${lang}`);
+    const j=await r.json(); return j.city||j.locality||j.principalSubdivision||'';
+  }catch(e){return ''}
+}
+async function weather(){
+  const g=await locate();
+  if(g){
+    const moved=Math.abs(g.lat-pos.lat)>0.02||Math.abs(g.lon-pos.lon)>0.02;
+    pos.lat=g.lat; pos.lon=g.lon;
+    if(moved||!pos.name||pos.name===DEF.name&&moved){ const n=await placeName(g.lat,g.lon); pos.name=n||(g.lat.toFixed(2)+', '+g.lon.toFixed(2)); }
+    set('wdfox-preview-pos',JSON.stringify(pos));
+  }
+  try{
+    const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${pos.lat}&longitude=${pos.lon}&current=temperature_2m,weather_code,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min&timezone=auto`);
+    const j=await r.json(); if(!j||!j.current) throw 0; wxData=j;
+  }catch(e){ if(!wxData) wxData=false; }
+  drawWx();
+}
+weather(); setInterval(weather,15*60*1000);
+
+const KEY='wdfox-preview-tasks';
+let tasks=[]; try{tasks=JSON.parse(get(KEY))||[]}catch(e){}
+const save=()=>set(KEY,JSON.stringify(tasks));
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let editing=-1;
+function render(){
+  $('list').innerHTML=tasks.map((t,i)=>i===editing
+   ?`<li><input class="ed" id="edIn" value="${esc(t.t)}" aria-label="${L.ed}"><button data-ok="${i}" aria-label="OK">✔</button></li>`
+   :`<li class="${t.d?'done':''}"><input type="checkbox" data-i="${i}" ${t.d?'checked':''}><span data-e="${i}">${esc(t.t)}</span><button data-e="${i}" aria-label="${L.ed}">✎</button><button data-x="${i}" aria-label="${L.del}">✕</button></li>`).join('');
+  const f=$('edIn'); if(f){f.focus();f.setSelectionRange(f.value.length,f.value.length);}
+}
+function commit(){
+  const f=$('edIn'); if(editing<0||!f) return;
+  const v=f.value.trim(); if(v) tasks[editing].t=v; else tasks.splice(editing,1);
+  editing=-1; save(); render();
+}
+$('list').addEventListener('click',e=>{
+  const ds=e.target.dataset;
+  if(ds.ok!==undefined){commit();return}
+  if(ds.e!==undefined){ if(editing>=0) commit(); editing=+ds.e; render(); return }
+  if(ds.i!==undefined) tasks[ds.i].d=e.target.checked; else if(ds.x!==undefined){tasks.splice(ds.x,1); editing=-1} else return;
+  save(); render();
+});
+$('list').addEventListener('keydown',e=>{
+  if(e.target.id!=='edIn') return;
+  if(e.key==='Enter'){e.preventDefault();commit()}
+  if(e.key==='Escape'){editing=-1;render()}
+});
+$('list').addEventListener('focusout',e=>{
+  if(e.target.id==='edIn') setTimeout(()=>{ if(editing>=0 && document.activeElement!==$('edIn')) commit(); },150);
+});
+$('add').addEventListener('submit',e=>{
+  e.preventDefault(); const v=$('new').value.trim(); if(!v) return;
+  tasks.push({t:v,d:false}); $('new').value=''; save(); render();
+});
+
+// stav batérie / Akkustand
+(async()=>{
+  try{
+    if(!navigator.getBattery) return;
+    const b=await navigator.getBattery();
+    const upd=()=>{
+      const pc=Math.round(b.level*100);
+      $('bat').style.display='flex';
+      $('batF').style.width=`calc(${pc}% - 2px)`;
+      $('batT').textContent=(b.charging?'⚡':'')+pc+'%';
+      $('bat').classList.toggle('low',pc<=20&&!b.charging);
+    };
+    upd(); b.addEventListener('levelchange',upd); b.addEventListener('chargingchange',upd);
+  }catch(e){}
+})();
+
+// klávesnica: počas písania skry hodiny/počasie, aby bolo pole viditeľné
+const isField=el=>el&&(el.id==='new'||el.id==='edIn');
+document.addEventListener('focusin',e=>{ if(isField(e.target)){ document.body.classList.add('typing'); setTimeout(()=>{try{e.target.scrollIntoView({block:'center'})}catch(x){}},300); } });
+document.addEventListener('focusout',()=>{ setTimeout(()=>{ if(!isField(document.activeElement)) document.body.classList.remove('typing'); },200); });
+
+// aktualizácia aplikácie z GitHubu (len v Android aplikácii)
+const app=window.WDFOXApp;
+function updLabel(){ if(!app) return; let v=''; try{v=app.version()}catch(e){} $('upd').innerHTML=`⟳ ${esc(L.u[0])}${v?`<small>v${esc(v)}</small>`:''}`; }
+let msgT;
+function showMsg(t,keep){ const m=$('msg'); m.textContent=t; m.style.display='block'; clearTimeout(msgT); if(!keep) msgT=setTimeout(()=>m.style.display='none',5000); }
+window.wdfoxUpd=st=>{
+  const [k,pc]=String(st).split(':');
+  const map={checking:1,latest:2,downloading:3,installing:4,error:5,perm:6,available:7};
+  const i=map[k]; if(!i) return;
+  if(k==='available'){ showMsg(L.u[7].replace('{v}',pc||''),true); return; }
+  showMsg(L.u[i]+(k==='downloading'?(pc||0)+' %':''), k==='checking'||k==='downloading');
+};
+if(app){ $('upd').style.display='block'; $('upd').addEventListener('click',()=>{ try{app.check()}catch(e){showMsg(L.u[5])} });
+  $('msg').addEventListener('click',()=>{$('msg').style.display='none'});
+  setTimeout(()=>{ try{ app.autoCheck && app.autoCheck() }catch(e){} },3000); }
+
+async function keepAwake(){try{await navigator.wakeLock.request('screen')}catch(e){}}
+$('fs').addEventListener('click',async()=>{try{await document.documentElement.requestFullscreen()}catch(e){} keepAwake();});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')keepAwake()});
+document.addEventListener('fullscreenchange',()=>{$('fs').style.display=document.fullscreenElement?'none':''});
+
+const KT={"en":["Kitchen timer","Cooking","Dough shaping","Final proof","Minutes","Start","Pause","Reset","Started","Elapsed","Finished","Stop alarm"],"sk":["Kuchynský časovač","Varenie","Tvarovanie cesta","Finálne zrenie","Minúty","Štart","Pauza","Vynulovať","Začiatok","Uplynulo","Hotovo","Zastaviť zvonenie"],"de":["Küchentimer","Kochen","Teig formen","Stückgare","Minuten","Start","Pause","Zurücksetzen","Beginn","Vergangen","Fertig","Alarm stoppen"],"cs":["Kuchyňský časovač","Vaření","Tvarování těsta","Konečné kynutí","Minuty","Start","Pauza","Vynulovat","Začátek","Uplynulo","Hotovo","Zastavit alarm"],"fr":["Minuteur de cuisine","Cuisson","Façonnage","Apprêt final","Minutes","Démarrer","Pause","Réinitialiser","Début","Écoulé","Terminé","Arrêter l’alarme"],"es":["Temporizador de cocina","Cocción","Formado de masa","Fermentación final","Minutos","Iniciar","Pausa","Reiniciar","Inicio","Transcurrido","Terminado","Parar alarma"],"it":["Timer da cucina","Cottura","Formatura","Lievitazione finale","Minuti","Avvia","Pausa","Azzera","Inizio","Trascorso","Finito","Ferma allarme"],"hr":["Kuhinjski mjerač vremena","Kuhanje","Oblikovanje tijesta","Završno dizanje","Minute","Pokreni","Pauza","Poništi","Početak","Proteklo","Gotovo","Zaustavi alarm"],"pl":["Minutnik kuchenny","Gotowanie","Formowanie ciasta","Końcowe wyrastanie","Minuty","Start","Pauza","Resetuj","Początek","Upłynęło","Gotowe","Wyłącz alarm"],"sv":["Kökstimer","Matlagning","Forma degen","Slutjäsning","Minuter","Starta","Paus","Nollställ","Starttid","Förflutet","Klart","Stoppa larm"],"bg":["Кухненски таймер","Готвене","Оформяне на тестото","Последно втасване","Минути","Старт","Пауза","Нулиране","Начало","Изминало","Готово","Спри алармата"],"da":["Køkkentimer","Madlavning","Formning af dej","Sluthævning","Minutter","Start","Pause","Nulstil","Starttid","Forløbet","Færdig","Stop alarm"],"et":["Köögitaimer","Toiduvalmistamine","Taina vormimine","Lõppkergitus","Minutid","Alusta","Paus","Lähtesta","Algus","Möödunud","Valmis","Peata alarm"],"el":["Χρονόμετρο κουζίνας","Μαγείρεμα","Πλάσιμο ζύμης","Τελική ωρίμανση","Λεπτά","Έναρξη","Παύση","Μηδενισμός","Αρχή","Πέρασαν","Έτοιμο","Διακοπή συναγερμού"],"ga":["Uaineadóir cistine","Cócaireacht","Múnlú taos","Coipeadh deiridh","Nóiméid","Tosaigh","Sos","Athshocraigh","Tús","Caite","Críochnaithe","Stop an t-aláram"],"lv":["Virtuves taimeris","Gatavošana","Mīklas veidošana","Pēdējā raudzēšana","Minūtes","Sākt","Pauze","Atiestatīt","Sākums","Pagājis","Gatavs","Apturēt signālu"],"lt":["Virtuvės laikmatis","Gaminimas","Tešlos formavimas","Galutinis kildinimas","Minutės","Pradėti","Pauzė","Atstatyti","Pradžia","Praėjo","Baigta","Stabdyti signalą"],"hu":["Konyhai időzítő","Főzés","Tészta formázása","Végső kelesztés","Perc","Indítás","Szünet","Nullázás","Kezdés","Eltelt","Kész","Riasztás leállítása"],"mt":["Timer tal-kċina","Tisjir","Iffurmar tal-għaġina","Tlugħ finali","Minuti","Ibda","Pawża","Irrisettja","Bidu","Għadda","Lest","Waqqaf l-allarm"],"nl":["Kookwekker","Koken","Deeg vormen","Narijs","Minuten","Start","Pauze","Reset","Begonnen","Verstreken","Klaar","Stop alarm"],"pt":["Temporizador de cozinha","Cozinhar","Moldar a massa","Fermentação final","Minutos","Iniciar","Pausa","Repor","Início","Decorrido","Concluído","Parar alarme"],"ro":["Temporizator de bucătărie","Gătit","Modelarea aluatului","Dospire finală","Minute","Start","Pauză","Resetare","Început","Timp scurs","Gata","Oprește alarma"],"sl":["Kuhinjski časovnik","Kuhanje","Oblikovanje testa","Končno vzhajanje","Minute","Začni","Premor","Ponastavi","Začetek","Preteklo","Končano","Ustavi alarm"],"fi":["Keittiöajastin","Ruoanlaitto","Taikinan muotoilu","Loppukohotus","Minuutit","Aloita","Tauko","Nollaa","Alku","Kulunut","Valmis","Pysäytä hälytys"]};
+let timers;try{timers=JSON.parse(get('wdfox-preview-timers'))}catch(e){}if(!Array.isArray(timers)||timers.length!==3)timers=[45,180,300].map(m=>({m,spent:0,run:0,start:0,done:false}));
+const saveKT=()=>set('wdfox-preview-timers',JSON.stringify(timers));
+let audio,ring=null;
+function unlock(){try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();audio.resume()}catch(e){}}
+function beep(){try{if(audio&&audio.state==='running'){const o=audio.createOscillator(),g=audio.createGain();o.frequency.value=880;g.gain.value=.18;o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+.5)}}catch(e){}try{navigator.vibrate&&navigator.vibrate(500)}catch(e){}}
+function alarm(){beep();if(!ring)ring=setInterval(beep,1500)}
+function stopAlarm(){clearInterval(ring);ring=null}
+const elapsed=t=>Math.min(t.m*60000,t.spent+(t.run?Math.max(0,Date.now()-t.run):0));
+const fmt=n=>{let v=Math.max(0,Math.ceil(n/1000));return [Math.floor(v/3600),Math.floor(v/60)%60,v%60].map(x=>String(x).padStart(2,'0')).join(':')};
+function renderKT(){const k=KT[lang];$('ktTitle').textContent=k[0];$('ktList').innerHTML=timers.map((t,i)=>'<div class="kt"><b>'+k[i+1]+'</b><label> '+k[4]+' <input type="number" min="1" max="10080" data-min="'+i+'" value="'+t.m+'" '+(t.run||t.spent?'disabled':'')+'></label><strong id="ktRemain'+i+'"></strong><small id="ktInfo'+i+'"></small><button data-act="start" data-id="'+i+'">'+k[5]+'</button><button data-act="pause" data-id="'+i+'">'+k[6]+'</button><button data-act="reset" data-id="'+i+'">'+k[7]+'</button></div>').join('')+'<button id="ktStop">'+k[11]+'</button>';drawKT()}
+function drawKT(){const k=KT[lang];timers.forEach((t,i)=>{const e=elapsed(t);if(t.run&&e>=t.m*60000){t.spent=e;t.run=0;t.done=true;saveKT();alarm()}const a=$('ktRemain'+i),b=$('ktInfo'+i);if(a)a.textContent=fmt(t.m*60000-e)+(t.done?' 🔔':'');if(b)b.textContent=k[8]+': '+(t.start?new Date(t.start).toLocaleTimeString(L.loc):'--:--')+' · '+k[9]+': '+fmt(e)+(t.done?' · '+k[10]:'')})}
+$('ktList').addEventListener('change',e=>{if(e.target.dataset.min===undefined)return;const t=timers[+e.target.dataset.min];if(!t.run&&!t.spent){t.m=Math.max(1,Math.min(10080,Math.round(Number(e.target.value)||1)));e.target.value=t.m;saveKT();drawKT()}});
+$('ktList').addEventListener('click',e=>{if(e.target.id==='ktStop'){stopAlarm();return}const {act,id}=e.target.dataset;if(!act)return;unlock();const t=timers[+id];if(act==='start'&&!t.run&&!t.done){t.run=Date.now();if(!t.start)t.start=t.run}if(act==='pause'&&t.run){t.spent=elapsed(t);t.run=0}if(act==='reset'){Object.assign(t,{spent:0,run:0,start:0,done:false});if(!timers.some(x=>x.done))stopAlarm()}saveKT();renderKT()});
+setInterval(drawKT,250);document.addEventListener('visibilitychange',drawKT);
+
+applyLang();renderKT();
+}
+</script>
+</body>
+</html>
