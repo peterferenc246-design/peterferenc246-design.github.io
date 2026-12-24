@@ -28,7 +28,8 @@
         "pt": "No WDFOX 1.6, abra o painel web em ☰ no canto superior direito. Os botões de atualização e de ecrã inteiro estão lado a lado.",
         "ro": "În WDFOX 1.6, deschide panoul web din ☰ în dreapta sus. Butoanele de actualizare și ecran complet sunt alăturate.",
         "sl": "V WDFOX 1.6 odprite spletno nadzorno ploščo prek ☰ zgoraj desno. Gumba za posodobitev in celozaslonski prikaz sta drug ob drugem.",
-        "fi": "Avaa WDFOX 1.6:n verkkonäkymä oikean yläkulman ☰-valikosta. Päivitys- ja koko näytön painikkeet ovat vierekkäin."
+        "fi": "Avaa WDFOX 1.6:n verkkonäkymä oikean yläkulman ☰-valikosta. Päivitys- ja koko näytön painikkeet ovat vierekkäin.",
+        "sq": "Në WDFOX 1.6 hapni panelin në ueb nga menyja ☰ lart djathtas. Butonat për përditësim dhe ekran të plotë janë pranë njëri-tjetrit poshtë lidhjes së faqes."
       }
     },
     {
@@ -59,7 +60,8 @@
         "pt": "O guia de atualização já está disponível no painel.",
         "ro": "Ghidul de actualizare este acum disponibil în panou.",
         "sl": "Navodila za posodobitev so zdaj na nadzorni plošči.",
-        "fi": "Päivitysohje on nyt saatavilla suoraan hallintapaneelissa."
+        "fi": "Päivitysohje on nyt saatavilla suoraan hallintapaneelissa.",
+        "sq": "Udhëzuesi i përditësimit gjendet tani në panel."
       }
     }
   ]

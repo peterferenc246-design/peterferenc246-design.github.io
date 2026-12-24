@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>WDFOX Dashboard</title>
-<meta name="description" content="Handy als Dashboard: Uhr, Wetter nach Standort, Aufgaben, Akkustand, Zeitzone – in 24 Sprachen. Kostenlos von WDFOX WebDesign.">
+<meta name="description" content="Handy als Dashboard: Uhr, Wetter nach Standort, Aufgaben, Akkustand, Zeitzone – in 25 Sprachen. Kostenlos von WDFOX WebDesign.">
 <meta property="og:title" content="WDFOX Dashboard – Handy als Info-Display">
-<meta property="og:description" content="Uhr, Wetter, Aufgaben, Akku – 24 Sprachen. Kostenlos herunterladen.">
+<meta property="og:description" content="Uhr, Wetter, Aufgaben, Akku – 25 Sprachen. Kostenlos herunterladen.">
 <meta property="og:image" content="https://peterferenc246-design.github.io/nastenka/WDFOX_Nastenka.gif">
 <style>
 :root{--bg:#0e1116;--ink:#f2f4f7;--dim:#8a93a3;--acc:#ff7a1a;--card:#171c24;--line:#2a313d}
@@ -104,8 +104,18 @@ header #lang{max-width:calc(100% - 122px);min-width:0}header{gap:12px}
 <script>
 {
 // WDFOX notice inbox. All actions are local, no server-supplied links or HTML.
+const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const homeApp=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+const iosHelp={
+ sq:'Në Safari, prekni Ndaj → Shto në ekranin bazë → Shto. Nëse shfaqet opsioni për ta hapur si aplikacion uebi, aktivizojeni.',
+ sk:'V Safari klepnite na Zdieľať → Pridať na plochu → Pridať. Ak sa zobrazí možnosť Otvoriť ako webovú apku, zapnite ju.',
+ de:'In Safari auf Teilen → Zum Home-Bildschirm → Hinzufügen tippen. Falls verfügbar, „Als Web-App öffnen“ aktivieren.',
+ en:'In Safari tap Share → Add to Home Screen → Add. Enable Open as Web App if shown.'
+};
 const publicNavigation=(()=>{
- const labels={"sk":["Menu","Otvoriť webovú aplikáciu"],"de":["Menü","Web-App öffnen"],"en":["Menu","Open web app"],"hr":["Izbornik","Otvori web-aplikaciju"],"pl":["Menu","Otwórz aplikację internetową"],"es":["Menú","Abrir aplicación web"],"it":["Menu","Apri l’app web"],"fr":["Menu","Ouvrir l’application web"],"sv":["Meny","Öppna webbappen"],"bg":["Меню","Отвори уеб приложението"],"cs":["Nabídka","Otevřít webovou aplikaci"],"da":["Menu","Åbn webappen"],"et":["Menüü","Ava veebirakendus"],"el":["Μενού","Άνοιγμα εφαρμογής ιστού"],"ga":["Roghchlár","Oscail an aip ghréasáin"],"lv":["Izvēlne","Atvērt tīmekļa lietotni"],"lt":["Meniu","Atidaryti žiniatinklio programėlę"],"hu":["Menü","Webalkalmazás megnyitása"],"mt":["Menu","Iftaħ l-app tal-web"],"nl":["Menu","Webapp openen"],"pt":["Menu","Abrir aplicação Web"],"ro":["Meniu","Deschide aplicația web"],"sl":["Meni","Odpri spletno aplikacijo"],"fi":["Valikko","Avaa verkkosovellus"]};
+ const labels={
+ "sq":["Menyja","Hap aplikacionin në ueb"],
+"sk":["Menu","Otvoriť webovú aplikáciu"],"de":["Menü","Web-App öffnen"],"en":["Menu","Open web app"],"hr":["Izbornik","Otvori web-aplikaciju"],"pl":["Menu","Otwórz aplikację internetową"],"es":["Menú","Abrir aplicación web"],"it":["Menu","Apri l’app web"],"fr":["Menu","Ouvrir l’application web"],"sv":["Meny","Öppna webbappen"],"bg":["Меню","Отвори уеб приложението"],"cs":["Nabídka","Otevřít webovou aplikaci"],"da":["Menu","Åbn webappen"],"et":["Menüü","Ava veebirakendus"],"el":["Μενού","Άνοιγμα εφαρμογής ιστού"],"ga":["Roghchlár","Oscail an aip ghréasáin"],"lv":["Izvēlne","Atvērt tīmekļa lietotni"],"lt":["Meniu","Atidaryti žiniatinklio programėlę"],"hu":["Menü","Webalkalmazás megnyitása"],"mt":["Menu","Iftaħ l-app tal-web"],"nl":["Menu","Webapp openen"],"pt":["Menu","Abrir aplicação Web"],"ro":["Meniu","Deschide aplicația web"],"sl":["Meni","Odpri spletno aplikacijo"],"fi":["Valikko","Avaa verkkosovellus"]};
  const base='https://peterferenc246-design.github.io/nastenka/';
  const byId=id=>document.getElementById(id);
  const box=byId('navBox'), toggle=byId('navToggle'), links=byId('navLinks');
@@ -135,7 +145,9 @@ const publicNavigation=(()=>{
  };
 })();
 const noticeCenter=(()=>{
- const words={"sk":["Oznámenia","Označiť všetko ako prečítané","Zavrieť","Nová verzia pre Android","Žiadne oznámenia","Nové oznamy sa nepodarilo načítať.","Skúsiť znova"],"de":["Benachrichtigungen","Alle als gelesen markieren","Schließen","Neue Android-Version","Keine Benachrichtigungen","Neue Meldungen konnten nicht geladen werden.","Erneut versuchen"],"en":["Notifications","Mark all as read","Close","New Android version","No notifications","Could not load new notifications.","Try again"],"hr":["Obavijesti","Označi sve kao pročitano","Zatvori","Nova verzija za Android","Nema obavijesti","Nove obavijesti nije moguće učitati.","Pokušaj ponovno"],"pl":["Powiadomienia","Oznacz wszystkie jako przeczytane","Zamknij","Nowa wersja na Androida","Brak powiadomień","Nie udało się pobrać nowych powiadomień.","Spróbuj ponownie"],"es":["Notificaciones","Marcar todas como leídas","Cerrar","Nueva versión para Android","No hay notificaciones","No se pudieron cargar las notificaciones nuevas.","Reintentar"],"it":["Notifiche","Segna tutte come lette","Chiudi","Nuova versione per Android","Nessuna notifica","Impossibile caricare le nuove notifiche.","Riprova"],"fr":["Notifications","Tout marquer comme lu","Fermer","Nouvelle version Android","Aucune notification","Impossible de charger les nouvelles notifications.","Réessayer"],"sv":["Aviseringar","Markera alla som lästa","Stäng","Ny Android-version","Inga aviseringar","Det gick inte att läsa in nya aviseringar.","Försök igen"],"bg":["Известия","Отбележи всички като прочетени","Затвори","Нова версия за Android","Няма известия","Новите известия не се заредиха.","Опитай пак"],"cs":["Oznámení","Označit vše jako přečtené","Zavřít","Nová verze pro Android","Žádná oznámení","Nová oznámení se nepodařilo načíst.","Zkusit znovu"],"da":["Beskeder","Markér alle som læst","Luk","Ny Android-version","Ingen beskeder","Nye beskeder kunne ikke indlæses.","Prøv igen"],"et":["Teavitused","Märgi kõik loetuks","Sulge","Uus Androidi versioon","Teavitusi pole","Uusi teavitusi ei saanud laadida.","Proovi uuesti"],"el":["Ειδοποιήσεις","Σήμανση όλων ως αναγνωσμένων","Κλείσιμο","Νέα έκδοση για Android","Δεν υπάρχουν ειδοποιήσεις","Δεν ήταν δυνατή η φόρτωση νέων ειδοποιήσεων.","Δοκιμή ξανά"],"ga":["Fógraí","Marcáil gach ceann mar léite","Dún","Leagan nua Android","Gan fógraí","Níorbh fhéidir fógraí nua a lódáil.","Bain triail eile as"],"lv":["Paziņojumi","Atzīmēt visus kā lasītus","Aizvērt","Jauna Android versija","Nav paziņojumu","Neizdevās ielādēt jaunos paziņojumus.","Mēģināt vēlreiz"],"lt":["Pranešimai","Pažymėti visus kaip skaitytus","Uždaryti","Nauja „Android“ versija","Nėra pranešimų","Nepavyko įkelti naujų pranešimų.","Bandyti dar kartą"],"hu":["Értesítések","Összes megjelölése olvasottként","Bezárás","Új Android-verzió","Nincsenek értesítések","Az új értesítések betöltése nem sikerült.","Újra"],"mt":["Notifiki","Immarka kollox bħala moqri","Agħlaq","Verżjoni ġdida għal Android","Ebda notifika","Ma setgħux jitgħabbew notifiki ġodda.","Erġa’ pprova"],"nl":["Meldingen","Alles als gelezen markeren","Sluiten","Nieuwe Android-versie","Geen meldingen","Nieuwe meldingen konden niet worden geladen.","Opnieuw proberen"],"pt":["Notificações","Marcar todas como lidas","Fechar","Nova versão para Android","Sem notificações","Não foi possível carregar as novas notificações.","Tentar novamente"],"ro":["Notificări","Marchează totul ca citit","Închide","Versiune nouă pentru Android","Nu există notificări","Nu s-au putut încărca notificările noi.","Încearcă din nou"],"sl":["Obvestila","Označi vse kot prebrano","Zapri","Nova različica za Android","Ni obvestil","Novih obvestil ni bilo mogoče naložiti.","Poskusi znova"],"fi":["Ilmoitukset","Merkitse kaikki luetuiksi","Sulje","Uusi Android-versio","Ei ilmoituksia","Uusien ilmoitusten lataaminen epäonnistui.","Yritä uudelleen"]};
+ const words={
+ "sq":["Njoftimet","Shënoji të gjitha si të lexuara","Mbyll","Version i ri për Android","Nuk ka njoftime","Njoftimet e reja nuk u ngarkuan.","Provo përsëri"],
+"sk":["Oznámenia","Označiť všetko ako prečítané","Zavrieť","Nová verzia pre Android","Žiadne oznámenia","Nové oznamy sa nepodarilo načítať.","Skúsiť znova"],"de":["Benachrichtigungen","Alle als gelesen markieren","Schließen","Neue Android-Version","Keine Benachrichtigungen","Neue Meldungen konnten nicht geladen werden.","Erneut versuchen"],"en":["Notifications","Mark all as read","Close","New Android version","No notifications","Could not load new notifications.","Try again"],"hr":["Obavijesti","Označi sve kao pročitano","Zatvori","Nova verzija za Android","Nema obavijesti","Nove obavijesti nije moguće učitati.","Pokušaj ponovno"],"pl":["Powiadomienia","Oznacz wszystkie jako przeczytane","Zamknij","Nowa wersja na Androida","Brak powiadomień","Nie udało się pobrać nowych powiadomień.","Spróbuj ponownie"],"es":["Notificaciones","Marcar todas como leídas","Cerrar","Nueva versión para Android","No hay notificaciones","No se pudieron cargar las notificaciones nuevas.","Reintentar"],"it":["Notifiche","Segna tutte come lette","Chiudi","Nuova versione per Android","Nessuna notifica","Impossibile caricare le nuove notifiche.","Riprova"],"fr":["Notifications","Tout marquer comme lu","Fermer","Nouvelle version Android","Aucune notification","Impossible de charger les nouvelles notifications.","Réessayer"],"sv":["Aviseringar","Markera alla som lästa","Stäng","Ny Android-version","Inga aviseringar","Det gick inte att läsa in nya aviseringar.","Försök igen"],"bg":["Известия","Отбележи всички като прочетени","Затвори","Нова версия за Android","Няма известия","Новите известия не се заредиха.","Опитай пак"],"cs":["Oznámení","Označit vše jako přečtené","Zavřít","Nová verze pro Android","Žádná oznámení","Nová oznámení se nepodařilo načíst.","Zkusit znovu"],"da":["Beskeder","Markér alle som læst","Luk","Ny Android-version","Ingen beskeder","Nye beskeder kunne ikke indlæses.","Prøv igen"],"et":["Teavitused","Märgi kõik loetuks","Sulge","Uus Androidi versioon","Teavitusi pole","Uusi teavitusi ei saanud laadida.","Proovi uuesti"],"el":["Ειδοποιήσεις","Σήμανση όλων ως αναγνωσμένων","Κλείσιμο","Νέα έκδοση για Android","Δεν υπάρχουν ειδοποιήσεις","Δεν ήταν δυνατή η φόρτωση νέων ειδοποιήσεων.","Δοκιμή ξανά"],"ga":["Fógraí","Marcáil gach ceann mar léite","Dún","Leagan nua Android","Gan fógraí","Níorbh fhéidir fógraí nua a lódáil.","Bain triail eile as"],"lv":["Paziņojumi","Atzīmēt visus kā lasītus","Aizvērt","Jauna Android versija","Nav paziņojumu","Neizdevās ielādēt jaunos paziņojumus.","Mēģināt vēlreiz"],"lt":["Pranešimai","Pažymėti visus kaip skaitytus","Uždaryti","Nauja „Android“ versija","Nėra pranešimų","Nepavyko įkelti naujų pranešimų.","Bandyti dar kartą"],"hu":["Értesítések","Összes megjelölése olvasottként","Bezárás","Új Android-verzió","Nincsenek értesítések","Az új értesítések betöltése nem sikerült.","Újra"],"mt":["Notifiki","Immarka kollox bħala moqri","Agħlaq","Verżjoni ġdida għal Android","Ebda notifika","Ma setgħux jitgħabbew notifiki ġodda.","Erġa’ pprova"],"nl":["Meldingen","Alles als gelezen markeren","Sluiten","Nieuwe Android-versie","Geen meldingen","Nieuwe meldingen konden niet worden geladen.","Opnieuw proberen"],"pt":["Notificações","Marcar todas como lidas","Fechar","Nova versão para Android","Sem notificações","Não foi possível carregar as novas notificações.","Tentar novamente"],"ro":["Notificări","Marchează totul ca citit","Închide","Versiune nouă pentru Android","Nu există notificări","Nu s-au putut încărca notificările noi.","Încearcă din nou"],"sl":["Obvestila","Označi vse kot prebrano","Zapri","Nova različica za Android","Ni obvestil","Novih obvestil ni bilo mogoče naložiti.","Poskusi znova"],"fi":["Ilmoitukset","Merkitse kaikki luetuiksi","Sulje","Uusi Android-versio","Ei ilmoituksia","Uusien ilmoitusten lataaminen epäonnistui.","Yritä uudelleen"]};
  const base='https://peterferenc246-design.github.io/nastenka/';
  const el=id=>document.getElementById('notice'+id);
  const bell=el('Bell'), panel=el('Panel'), key='wdfox-notice-read-v1';
@@ -156,10 +168,11 @@ const noticeCenter=(()=>{
   let current='';
   try{if(native)current=String(native.version()).replace(/^v/i,'')}catch{}
   const ver=release?.versionName;
-  if(valid(ver)&&Number.isSafeInteger(release.versionCode)&&release.versionCode>0&&(!native||(valid(current)&&newer(ver,current)))){
+  if(!ios&&valid(ver)&&Number.isSafeInteger(release.versionCode)&&release.versionCode>0&&(!native||(valid(current)&&newer(ver,current)))){
    result.push({id:'apk-'+release.versionCode,text:words[language][3]+' · '+ver,action:'release'});
   }
   if(Array.isArray(notices?.items))for(const item of notices.items.slice(0,30)){
+   if(ios&&(item?.id?.startsWith?.("android-")||item?.action==="guide"))continue;
    if(typeof item?.id!=='string'||!/^[a-z0-9_-]{1,60}$/i.test(item.id)||ids.has(item.id))continue;
    const body=item.body?.[language]||item.body?.en;
    if(typeof body!=='string'||!body.trim()||body.length>800)continue;
@@ -238,6 +251,8 @@ const noticeCenter=(()=>{
  return code=>{language=words[code]?code:'en';render()}
 })();
 const updateHelp={
+ "sq":["Si ta përditësoni aplikacionin","Mos e çinstaloni aplikacionin dhe mos i fshini të dhënat. Prisni derisa të përfundojnë kohëmatësit.","Hapni WDFOX Dashboard në telefon dhe prekni «Përditëso» poshtë. Nëse keni versionin më të fundit, nuk duhet të bëni asgjë tjetër.","Nëse kjo nuk funksionon ose po përdorni shfletuesin, shkarkoni skedarin më poshtë. Hapni WDFOX_Dashboard.apk te Shkarkimet.","Zgjidhni «Përditëso» në Android dhe hapni sërish aplikacionin.","Shkarko për Android","Android e bllokon instalimin?","Lejoni instalimin nga ky burim vetëm nëse i besoni. Pas instalimit çaktivizojeni lejen."],
+
  "sk": [
   "Ako aktualizovať aplikáciu",
   "Aplikáciu neodinštalujte ani nemažte jej údaje. Počkajte, kým dobehnú časovače.",
@@ -494,6 +509,8 @@ window.addEventListener('hashchange',openGuide);
 window.addEventListener('DOMContentLoaded',openGuide);
 
 const T={
+ "sq":{"n":"🇦🇱 Shqip","i":"Kthejeni telefonin në një ekran informues për kuzhinën, korridorin ose zyrën.","f":["Orë e madhe, datë dhe zonë kohore automatike ose sipas zgjedhjes","Moti sipas vendndodhjes së telefonit","Lista juaj e detyrave ruhet vetëm në pajisjen tuaj","Niveli i baterisë, ekran i plotë, 25 gjuhë"],"dl":"Shkarko","run":"Hap në internet","apk":"Aplikacioni për Android","h":"Si mbrojtës ekrani në Android: Cilësimet → Ekrani → Mbrojtësi i ekranit → WDFOX Dashboard."},
+
  "de": {
   "n": "🇩🇪 Deutsch",
   "i": "Mach dein Handy zum Info-Display für Küche, Flur oder Büro.",
@@ -501,7 +518,7 @@ const T={
    "Große Uhr, Datum und Zeitzone (automatisch oder wählbar)",
    "Wetter nach Standort des Handys",
    "Eigene Aufgabenliste – bleibt nur auf deinem Gerät",
-   "Akkustand, Vollbild, 24 Sprachen"
+   "Akkustand, Vollbild, 25 Sprachen"
   ],
   "dl": "Herunterladen",
   "run": "Online starten",
@@ -515,7 +532,7 @@ const T={
    "Big clock, date and time zone (automatic or selectable)",
    "Weather for your phone’s location",
    "Your own task list – stays on your device only",
-   "Battery level, fullscreen, 24 languages"
+   "Battery level, fullscreen, 25 languages"
   ],
   "dl": "Download",
   "run": "Start online",
@@ -529,7 +546,7 @@ const T={
    "Veľké hodiny, dátum a časové pásmo (automaticky alebo podľa výberu)",
    "Počasie podľa polohy mobilu",
    "Vlastný zoznam úloh – zostáva len v tvojom zariadení",
-   "Stav batérie, celá obrazovka, 24 jazykov"
+   "Stav batérie, celá obrazovka, 25 jazykov"
   ],
   "dl": "Stiahnuť",
   "run": "Spustiť online",
@@ -543,7 +560,7 @@ const T={
    "Veliki sat, datum i vremenska zona (automatski ili po izboru)",
    "Vrijeme prema lokaciji mobitela",
    "Vlastiti popis zadataka – ostaje samo na tvom uređaju",
-   "Stanje baterije, cijeli zaslon, 24 jezika"
+   "Stanje baterije, cijeli zaslon, 25 jezika"
   ],
   "dl": "Preuzmi",
   "run": "Pokreni online",
@@ -557,7 +574,7 @@ const T={
    "Duży zegar, data i strefa czasowa (automatycznie lub do wyboru)",
    "Pogoda według lokalizacji telefonu",
    "Własna lista zadań – zostaje tylko na twoim urządzeniu",
-   "Stan baterii, pełny ekran, 24 języki"
+   "Stan baterii, pełny ekran, 25 języków"
   ],
   "dl": "Pobierz",
   "run": "Uruchom online",
@@ -571,7 +588,7 @@ const T={
    "Reloj grande, fecha y zona horaria (automática o a elegir)",
    "El tiempo según la ubicación del móvil",
    "Tu propia lista de tareas – solo en tu dispositivo",
-   "Nivel de batería, pantalla completa, 24 idiomas"
+   "Nivel de batería, pantalla completa, 25 idiomas"
   ],
   "dl": "Descargar",
   "run": "Abrir online",
@@ -585,7 +602,7 @@ const T={
    "Orologio grande, data e fuso orario (automatico o a scelta)",
    "Meteo in base alla posizione del telefono",
    "La tua lista di attività – resta solo sul tuo dispositivo",
-   "Livello batteria, schermo intero, 24 lingue"
+   "Livello batteria, schermo intero, 25 lingue"
   ],
   "dl": "Scarica",
   "run": "Avvia online",
@@ -599,7 +616,7 @@ const T={
    "Grande horloge, date et fuseau horaire (automatique ou au choix)",
    "Météo selon la position du téléphone",
    "Ta propre liste de tâches – reste uniquement sur ton appareil",
-   "Niveau de batterie, plein écran, 24 langues"
+   "Niveau de batterie, plein écran, 25 langues"
   ],
   "dl": "Télécharger",
   "run": "Lancer en ligne",
@@ -613,7 +630,7 @@ const T={
    "Stor klocka, datum och tidszon (automatisk eller valbar)",
    "Väder efter mobilens plats",
    "Egen uppgiftslista – stannar bara på din enhet",
-   "Batterinivå, helskärm, 24 språk"
+   "Batterinivå, helskärm, 25 språk"
   ],
   "dl": "Ladda ner",
   "run": "Starta online",
@@ -627,7 +644,7 @@ const T={
    "Часовник, дата и часова зона",
    "Местна прогноза",
    "Задачи, запазени само на устройството",
-   "Батерия, цял екран и 24 езика"
+   "Батерия, цял екран и 25 езика"
   ],
   "dl": "Изтегляне",
   "run": "Отваряне онлайн",
@@ -641,7 +658,7 @@ const T={
    "Hodiny, datum a časové pásmo",
    "Počasí podle polohy",
    "Úkoly uložené jen v zařízení",
-   "Baterie, celá obrazovka a 24 jazyků"
+   "Baterie, celá obrazovka a 25 jazyků"
   ],
   "dl": "Stáhnout",
   "run": "Spustit online",
@@ -655,7 +672,7 @@ const T={
    "Ur, dato og tidszone",
    "Lokalt vejr",
    "Opgaver gemt på enheden",
-   "Batteri, fuld skærm og 24 sprog"
+   "Batteri, fuld skærm og 25 sprog"
   ],
   "dl": "Hent",
   "run": "Åbn online",
@@ -669,7 +686,7 @@ const T={
    "Kell, kuupäev ja ajavöönd",
    "Kohalik ilm",
    "Ülesanded ainult teie seadmes",
-   "Aku, täisekraan ja 24 keelt"
+   "Aku, täisekraan ja 25 keelt"
   ],
   "dl": "Laadi alla",
   "run": "Ava veebis",
@@ -683,7 +700,7 @@ const T={
    "Ρολόι, ημερομηνία και ζώνη ώρας",
    "Τοπικός καιρός",
    "Εργασίες μόνο στη συσκευή σας",
-   "Μπαταρία, πλήρης οθόνη και 24 γλώσσες"
+   "Μπαταρία, πλήρης οθόνη και 25 γλώσσες"
   ],
   "dl": "Λήψη",
   "run": "Άνοιγμα online",
@@ -697,7 +714,7 @@ const T={
    "Clog, dáta agus crios ama",
    "Aimsir áitiúil",
    "Tascanna ar do ghléas amháin",
-   "Ceallra, lánscáileán agus 24 teanga"
+   "Ceallra, lánscáileán agus 25 teanga"
   ],
   "dl": "Íoslódáil",
   "run": "Oscail ar líne",
@@ -711,7 +728,7 @@ const T={
    "Pulkstenis, datums un laika josla",
    "Vietējie laikapstākļi",
    "Uzdevumi tikai jūsu ierīcē",
-   "Akumulators, pilnekrāna režīms un 24 valodas"
+   "Akumulators, pilnekrāna režīms un 25 valodas"
   ],
   "dl": "Lejupielādēt",
   "run": "Atvērt tiešsaistē",
@@ -725,7 +742,7 @@ const T={
    "Laikrodis, data ir laiko juosta",
    "Vietos orai",
    "Užduotys tik jūsų įrenginyje",
-   "Baterija, visas ekranas ir 24 kalbos"
+   "Baterija, visas ekranas ir 25 kalbos"
   ],
   "dl": "Atsisiųsti",
   "run": "Atverti internete",
@@ -739,7 +756,7 @@ const T={
    "Óra, dátum és időzóna",
    "Helyi időjárás",
    "Feladatok csak a készülékén",
-   "Akkumulátor, teljes képernyő és 24 nyelv"
+   "Akkumulátor, teljes képernyő és 25 nyelv"
   ],
   "dl": "Letöltés",
   "run": "Megnyitás online",
@@ -753,7 +770,7 @@ const T={
    "Arloġġ, data u żona tal-ħin",
    "Temp lokali",
    "Kompiti fuq it-tagħmir tiegħek biss",
-   "Batterija, skrin sħiħ u 24 lingwa"
+   "Batterija, skrin sħiħ u 25 lingwa"
   ],
   "dl": "Niżżel",
   "run": "Iftaħ online",
@@ -767,7 +784,7 @@ const T={
    "Klok, datum en tijdzone",
    "Lokaal weer",
    "Taken alleen op je apparaat",
-   "Batterij, volledig scherm en 24 talen"
+   "Batterij, volledig scherm en 25 talen"
   ],
   "dl": "Downloaden",
   "run": "Online openen",
@@ -781,7 +798,7 @@ const T={
    "Relógio, data e fuso horário",
    "Meteorologia local",
    "Tarefas guardadas apenas no dispositivo",
-   "Bateria, ecrã inteiro e 24 idiomas"
+   "Bateria, ecrã inteiro e 25 idiomas"
   ],
   "dl": "Descarregar",
   "run": "Abrir online",
@@ -795,7 +812,7 @@ const T={
    "Ceas, dată și fus orar",
    "Vremea locală",
    "Sarcini stocate doar pe dispozitiv",
-   "Baterie, ecran complet și 24 de limbi"
+   "Baterie, ecran complet și 25 de limbi"
   ],
   "dl": "Descarcă",
   "run": "Deschide online",
@@ -809,7 +826,7 @@ const T={
    "Ura, datum in časovni pas",
    "Krajevno vreme",
    "Opravila samo v vaši napravi",
-   "Baterija, celoten zaslon in 24 jezikov"
+   "Baterija, celoten zaslon in 25 jezikov"
   ],
   "dl": "Prenesi",
   "run": "Odpri v spletu",
@@ -823,7 +840,7 @@ const T={
    "Kello, päiväys ja aikavyöhyke",
    "Paikallinen sää",
    "Tehtävät vain omalla laitteellasi",
-   "Akku, koko näyttö ja 24 kieltä"
+   "Akku, koko näyttö ja 25 kieltä"
   ],
   "dl": "Lataa",
   "run": "Avaa verkossa",
@@ -844,6 +861,11 @@ $('lang').innerHTML=Object.entries(T).map(([k,v])=>`<option value="${k}">${v.n}<
 function apply(){
   const L=T[lang]; document.documentElement.lang=lang; showUpdateGuide(lang); publicNavigation(lang); noticeCenter(lang); $('lang').value=lang; $('run').parentNode.href='app.html?lang='+lang;
   $('intro').textContent=L.i; $('dl').textContent=L.dl; $('run').textContent=L.run; $('apk').textContent=L.apk; $('hint').textContent=L.h;
+  if(ios){
+    for(const id of ['apkA','update','dl']) (id==='dl'?$(id).parentNode:$(id)).style.display='none';
+    $('run').textContent='iPhone · '+L.run;
+    $('hint').textContent='Safari · '+L.run+' → '+(iosHelp[lang]||iosHelp.en);
+  }
   $('feat').innerHTML=L.f.map(x=>`<li>${x}</li>`).join('');
 }
 $('lang').addEventListener('change',e=>{lang=e.target.value;set('wdfox-lang',lang); if(location.search.includes('lang='))history.replaceState(null,'',location.pathname+'?lang='+lang+location.hash);apply();});
