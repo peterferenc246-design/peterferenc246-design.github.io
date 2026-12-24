@@ -213,6 +213,17 @@ const noticeCenter=(()=>{
  const el=id=>document.getElementById('notice'+id);
  const bell=el('Bell'), panel=el('Panel'), key='wdfox-notice-read-v1';
  const native=window.WDFOXApp;
+ let offered=0, fallback=false, verified=false;
+ function offer(){
+  const item=rows().find(x=>x.action==='release');
+  if(!native||!verified||!item||document.hidden||panel.open||document.querySelector('dialog[open]')||offered===release.versionCode||seen.has(item.id))return;
+  offered=release.versionCode;bell.click();
+ }
+ window.dashboardFallback=()=>{
+  fallback=true;
+  if(panel.open)render();else bell.click();
+  refresh(true);
+ };
  const readJSON=(name,fallback)=>{try{return JSON.parse(localStorage.getItem(name))??fallback}catch{return fallback}};
  const saveJSON=(name,x)=>{try{localStorage.setItem(name,JSON.stringify(x))}catch{}};
  const getRead=()=>{const a=readJSON(key,[]);return new Set(Array.isArray(a)?a.slice(-150):[])};
@@ -230,7 +241,7 @@ const noticeCenter=(()=>{
   try{if(native)current=String(native.version()).replace(/^v/i,'')}catch{}
   const ver=release?.versionName;
   if(!ios&&valid(ver)&&Number.isSafeInteger(release.versionCode)&&release.versionCode>0&&(!native||(valid(current)&&newer(ver,current)))){
-   result.push({id:'apk-'+release.versionCode,text:words[language][3]+' · '+ver,action:'release'});
+   result.push({id:'apk-'+release.versionCode,text:words[language][3]+' · '+(native?'v'+current+' → v':'v')+ver,action:'release'});
   }
   if(Array.isArray(notices?.items))for(const item of notices.items.slice(0,30)){
    if(ios&&(item?.id?.startsWith?.("android-")||item?.action==="guide"))continue;
@@ -254,7 +265,7 @@ const noticeCenter=(()=>{
   bell.setAttribute('aria-label',w[0]+(count?' ('+count+')':''));bell.title=w[0];
   el('Title').textContent=w[0];el('Close').setAttribute('aria-label',w[2]);
   el('Read').textContent=w[1];el('Read').hidden=!count;
-  el('Error').hidden=!failed;el('Warn').textContent=w[5];el('Retry').textContent=w[6];
+  el('Error').hidden=!failed&&!fallback;el('Warn').textContent=fallback?({sk:'Aktualizácia sa nedokončila. Skús ju znova alebo stiahni aplikáciu nižšie.',de:'Update nicht abgeschlossen. Versuche es erneut oder nutze den Download unten.',en:'Update incomplete. Retry or use the download below.'}[language]||L.u[0]+' ⚠ · '+w[6]):w[5];el('Retry').textContent=w[6];
   const box=el('List');box.textContent='';
   if(!list.length)box.textContent=pending?'…':failed?'':w[4];
   for(const item of list){
@@ -267,12 +278,19 @@ const noticeCenter=(()=>{
    if(item.action){
     const button=document.createElement('button');button.type='button';
     const isRelease=item.action==='release';
-    button.textContent=isRelease&&native?document.getElementById('upd').textContent:document.getElementById(isRelease?'getAndroid':'guideTitle').textContent;
+    button.textContent=isRelease&&native?'⟳ '+L.u[0]+' · v'+release.versionName:document.getElementById(isRelease?'getAndroid':'guideTitle').textContent;
     button.onclick=()=>{
      close();mark([item]);
      if(isRelease){document.getElementById(native?'upd':'guideAPK').click();return}
      const guide=document.getElementById('update');guide.open=true;guide.scrollIntoView({block:'start'});document.getElementById('guideTitle').focus();
-    };card.appendChild(button)
+    };card.appendChild(button);
+    if(isRelease&&native){
+     const link=document.createElement('a');
+     link.textContent=document.getElementById('getAndroid').textContent+' v'+release.versionName;
+     link.href=base+'WDFOX_Dashboard.apk?v='+release.versionCode;
+     link.style.cssText='display:block;color:var(--acc);padding:14px 0;overflow-wrap:anywhere';
+     if(fallback)card.insertBefore(link,button);else card.appendChild(link);
+    }
    }
    box.appendChild(card);
   }
@@ -289,7 +307,7 @@ const noticeCenter=(()=>{
     const data=await r.json();
     if(name==='version.json'){
      if(!valid(data.versionName)||!Number.isSafeInteger(data.versionCode)||data.versionCode<1||data.url!==base+'WDFOX_Dashboard.apk')throw Error();
-     release=data;saveJSON('wdfox-release-cache',data);
+     verified=true;release=data;saveJSON('wdfox-release-cache',data);
      if(!native){const link=document.getElementById('guideAPK');link.href=base+'WDFOX_Dashboard.apk?v='+data.versionCode;document.getElementById('guideVersion').textContent='v'+data.versionName}
     }else{
      if(!Array.isArray(data.items))throw Error();
@@ -298,15 +316,15 @@ const noticeCenter=(()=>{
    }catch{error=true}finally{clearTimeout(timeout)}
   }
   await Promise.all([get('version.json'),get('notifications.json')]);
-  failed=error;pending=false;render();
+  failed=error;pending=false;render();offer();
  }
- bell.onclick=()=>{refresh();render();if(panel.showModal)panel.showModal();else panel.setAttribute('open','');bell.setAttribute('aria-expanded','true')};
+ bell.onclick=()=>{if(!verified||Date.now()-last>60000)refresh();render();if(panel.showModal)panel.showModal();else panel.setAttribute('open','');bell.setAttribute('aria-expanded','true')};
  el('Close').onclick=close;panel.addEventListener('close',()=>bell.setAttribute('aria-expanded','false'));
  el('Read').onclick=()=>{mark(rows());el('Close').focus()};
- el('Retry').onclick=()=>refresh(true);
+ el('Retry').onclick=()=>{fallback=false;refresh(true)};
  window.addEventListener('storage',e=>{if(e.key===key){seen=getRead();render()}});
  window.addEventListener('online',()=>refresh(true));
- document.addEventListener('visibilitychange',()=>refresh());
+ document.addEventListener('visibilitychange',()=>{refresh();offer()});
  setInterval(()=>refresh(),900000);
  window.addEventListener('DOMContentLoaded',()=>refresh());
  return code=>{language=words[code]?code:'en';render()}
@@ -753,21 +771,32 @@ function updLabel(){
     return;
   }
   let subtitle='Android';
-  if(app){subtitle='';try{const v=app.version(); if(v) subtitle='v'+v}catch(e){}}
+  if(app){subtitle='';try{const v=app.version(); if(v) subtitle=' · v'+v}catch(e){}}
   $('upd').innerHTML='⟳ '+esc(L.u[0])+(subtitle?'<small>'+esc(subtitle)+'</small>':'');
 }
 let msgT;
 function showMsg(t,keep){ const m=$('msg'); m.textContent=t; m.style.display='block'; clearTimeout(msgT); if(!keep) msgT=setTimeout(()=>m.style.display='none',5000); }
+let updateTimeout, manualUpdate=false;
+function updateFailure(){
+ clearTimeout(updateTimeout);manualUpdate=false;
+ $('msg').style.display='none';
+ window.dashboardFallback();
+}
+function updateWatch(){clearTimeout(updateTimeout);updateTimeout=setTimeout(updateFailure,65000)}
 window.wdfoxUpd=st=>{
   const [k,pc]=String(st).split(':');
   const map={checking:1,latest:2,downloading:3,installing:4,error:5,perm:6,available:7};
   const i=map[k]; if(!i) return;
+  if(k==='error'){updateFailure();return}
+  if(k==='checking'||k==='downloading')updateWatch();
+  else{clearTimeout(updateTimeout);manualUpdate=false}
   if(k==='available'){ showMsg(L.u[7].replace('{v}',pc||''),true); return; }
   showMsg(L.u[i]+(k==='downloading'?(pc||0)+' %':''), k==='checking'||k==='downloading');
 };
-if(app){ $('upd').addEventListener('click',()=>{ try{app.check()}catch(e){showMsg(L.u[5])} });
+if(app){ $('upd').addEventListener('click',()=>{ if(manualUpdate)return;manualUpdate=true;updateWatch();try{app.check()}catch(e){updateFailure()} });
   $('msg').addEventListener('click',()=>{$('msg').style.display='none'});
-  setTimeout(()=>{ try{ app.autoCheck && app.autoCheck() }catch(e){} },3000); }
+  // The notice feed handles automatic checks. Start installation only on a user tap.
+}
 
 else {
   $('upd').setAttribute('aria-controls','update');
